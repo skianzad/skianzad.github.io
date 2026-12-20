@@ -7,7 +7,7 @@
   <title>Publications – Soheil Kianzad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,6 +96,39 @@
       nav.nav--open .nav-links a:last-child { border-bottom: 0; }
       nav.nav--open .nav-toggle::before { content: 'Close'; }
     }
+  
+    /* Editorial theme shared with the homepage */
+    :root {
+      --bg:#efeae2; --surface:#efeae2; --surface2:#e6e0d6; --border:rgba(17,17,17,0.16);
+      --accent:#111111; --accent2:#111111; --text:#111111; --muted:#5f5a53;
+      --tag-bg:transparent; --tag-text:#111111; --radius:0px;
+    }
+    body { background: var(--bg) !important; color: var(--text); font-family: 'Geist Mono', ui-monospace, Menlo, monospace !important; }
+    nav { background: rgba(239,234,226,.92) !important; border-bottom: 1px solid var(--border) !important; backdrop-filter: blur(12px); }
+    .nav-inner { max-width: none !important; }
+    .nav-brand { font-family: 'Instrument Serif', 'Times New Roman', serif !important; font-weight: 400 !important; font-size: 1.7rem !important; text-transform: uppercase; letter-spacing: -0.02em !important; }
+    .nav-links a { font-family: 'Geist Mono', ui-monospace, Menlo, monospace; color: var(--text) !important; }
+    .nav-toggle { border-radius: 0 !important; background: transparent !important; }
+    h1, h2, .page-title, .section-title, .card-title, .pub-title, .contact-box h2 {
+      font-family: 'Instrument Serif', 'Times New Roman', serif !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.025em !important;
+    }
+    .page-title { font-size: clamp(3rem, 8vw, 6rem) !important; }
+    .project-card, .pub-item, .contact-box {
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .project-card:hover { transform: none !important; box-shadow: none !important; }
+    .tag { border-radius: 0 !important; border: 0 !important; padding: 0 !important; background: transparent !important; }
+    .btn { border-radius: 0 !important; }
+    .btn-primary { background: #111 !important; }
+    footer { border-top: 1px solid var(--border); }
+    @media (max-width: 900px) {
+      nav.nav--open .nav-links { background: #efeae2 !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -105,8 +138,7 @@
       <button type="button" class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('main-nav').classList.toggle('nav--open')"></button>
       <ul class="nav-links">
         <li><a href="index.html" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Home</a></li>
-        <li><a href="index.html#products" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Products</a></li>
-        <li><a href="projects.html" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Projects</a></li>
+        <li><a href="index.html#work" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Work</a></li>
         <li><a href="publications.html" class="active" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Publications</a></li>
         <li><a href="index.html#about" onclick="document.getElementById('main-nav').classList.remove('nav--open')">About</a></li>
         <li><a href="contact.html" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Contact</a></li>

@@ -1,1298 +1,1168 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Soheil Kianzad – Human-Machine Interaction, Applied ML, and AI Systems Portfolio">
-  <meta name="keywords" content="portfolio, machine learning, HCI, AI, foldable PC, virtual trackpad, reinforcement learning">
-  <title>Soheil Kianzad – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Soheil Kianzad — research engineer designing AI interactions people can feel and use. Human–machine interaction, generative image editing, haptics, and on-device AI.">
+  <title>Soheil Kianzad | Research Engineer</title>
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #ffffff;
-      --surface:   #ffffff;
-      --surface2:  #f3f4f6;
-      --border:    rgba(15,23,42,0.08);
-      --accent:    #b91c1c;   /* MIT-like red */
-      --accent2:   #111827;
-      --text:      #111827;
-      --muted:     #6b7280;
-      --tag-bg:    rgba(185,28,28,0.06);
-      --tag-text:  #b91c1c;
-      --radius:    12px;
-      --transition: 0.2s ease;
+      --ink: #111111;
+      --paper: #efeae2;
+      --paper-2: #e6e0d6;
+      --cream: #f4f0e8;
+      --muted: #5f5a53;
+      --line: rgba(17, 17, 17, 0.16);
+      --serif: "Instrument Serif", "Times New Roman", serif;
+      --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     }
 
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--mono);
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
     a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
 
-    /* ─── NAV ─────────────────────────────────── */
-    nav {
+    ::selection { background: var(--ink); color: var(--paper); }
+
+    /* Navigation */
+    .nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 1.5rem;
-      height: 64px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
+      inset: 0 0 auto;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 1.35rem clamp(1.1rem, 3vw, 2.6rem);
+      color: var(--cream);
+      mix-blend-mode: difference;
+      transition: color .3s ease, background .3s ease;
     }
-
+    .nav.is-scrolled {
+      mix-blend-mode: normal;
+      color: var(--ink);
+      background: rgba(239, 234, 226, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav.is-scrolled.open {
+      color: var(--cream);
+      background: #111;
+    }
+    .nav.is-scrolled.on-dark {
+      color: var(--cream);
+      background: rgba(17, 17, 17, .92);
+      border-bottom-color: rgba(244, 240, 232, .16);
+    }
+    #work, #about, #contact { scroll-margin-top: 5rem; }
     .nav-brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      color: var(--text);
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
     }
-
-    .nav-brand span { color: var(--accent2); }
-
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: clamp(1rem, 2vw, 1.7rem);
       list-style: none;
     }
-
     .nav-links a {
-      font-size: 0.875rem;
-      color: var(--muted);
-      transition: color var(--transition);
+      font-size: 1rem;
+      position: relative;
     }
-
-    .nav-links a:hover { color: var(--text); }
-
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 100%;
+      bottom: -2px;
+      height: 1px;
+      background: currentColor;
+      transition: right .35s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a[aria-current="page"]::after { right: 0; }
     .nav-toggle {
       display: none;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .nav-toggle:hover { background: var(--surface2); }
-    .nav-toggle::before { content: 'Menu'; }
-
-    /* ─── HERO ────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 7rem 1.5rem 4rem;
-      position: relative;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .hero-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent2);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 6vw, 5.5rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      max-width: 900px;
-    }
-
-    .hero h1 .highlight {
-      color: var(--accent);
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 2.5rem;
-      line-height: 1.75;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all var(--transition);
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(108,99,255,0.35);
-    }
-
-    .btn-outline {
+      border: 0;
       background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 1rem;
+      cursor: pointer;
     }
 
-    .btn-outline:hover {
-      border-color: var(--accent2);
-      color: var(--accent2);
-      transform: translateY(-2px);
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      background: #111;
+      color: var(--cream);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: end;
     }
-    @media (max-width: 640px) {
-      .btn { min-height: 44px; padding: 12px 20px; font-size: 0.875rem; }
+    .hero-media {
+      position: absolute;
+      inset: 0 0 0 42%;
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(1) contrast(1.05);
+      transform: scale(1.04);
+      animation: heroZoom 16s ease-in-out infinite alternate;
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #111 0%, rgba(17,17,17,.72) 22%, rgba(17,17,17,.08) 62%),
+        linear-gradient(0deg, rgba(17,17,17,.55), transparent 45%);
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to { transform: scale(1.12); }
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 8rem clamp(1.1rem, 3vw, 2.6rem) clamp(2.4rem, 6vh, 4.5rem);
+      max-width: 980px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3.4rem, 8.4vw, 8.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero-lead {
+      margin-top: 2rem;
+      max-width: 34rem;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+    .hero-meta {
+      margin-top: 2.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.4rem;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(244, 240, 232, .72);
+    }
+    .scroll-cue {
+      position: absolute;
+      z-index: 2;
+      right: clamp(1.1rem, 3vw, 2.6rem);
+      bottom: clamp(2rem, 5vh, 3.4rem);
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
     }
 
-    /* previously hero stats strip – removed per design preference */
-
-    /* ─── SECTION ─────────────────────────────── */
-    section {
-      padding: 4.5rem 1.5rem 5rem;
+    /* Intro */
+    .statement {
+      padding: clamp(5rem, 12vh, 9rem) clamp(1.1rem, 6vw, 6rem);
+      text-align: center;
     }
-    @media (max-width: 640px) {
-      section { padding: 3rem 1rem 4rem; }
-      .section-inner { padding: 0 1rem; }
-      .section-header { margin-bottom: 2rem; }
-      .section-title { font-size: clamp(1.5rem, 5vw, 2rem); }
+    .kicker {
+      font-size: .78rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
     }
-
-    .section-inner {
-      max-width: 1040px;
+    .statement p {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.6vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      max-width: 18ch;
       margin: 0 auto;
     }
+    .statement .sub {
+      margin: 2rem auto 0;
+      max-width: 42rem;
+      font-family: var(--mono);
+      font-size: .95rem;
+      line-height: 1.7;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
 
-    .section-header {
+    /* Work */
+    .work {
+      padding: 1rem clamp(1.1rem, 3vw, 2.6rem) 6rem;
+    }
+    .work-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 3.5rem;
-      flex-wrap: wrap;
       gap: 1rem;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--line);
     }
-
-    .section-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent2);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
+    .work-head h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-top: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .section-desc a {
-      color: var(--accent2);
-      text-decoration: none;
-    }
-    .section-desc a:hover { text-decoration: underline; }
-
-    /* ─── PROJECT GRID ────────────────────────── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 2rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      opacity: 0;
-      transition: opacity var(--transition);
-    }
-
-    .project-card:hover {
-      border-color: rgba(108,99,255,0.3);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 48px rgba(0,0,0,0.4);
-    }
-
-    .project-card:hover::before { opacity: 1; }
-
-    .projects-grid > .project-card.featured:first-child,
-    .project-card.featured {
-      grid-column: 1 / -1;
-      flex-direction: column;
-      gap: 0;
-      align-items: stretch;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .project-card.featured .card-visual {
-      width: 100%;
-      order: -1;
-      padding: 0;
-      margin: 0;
-      border-radius: var(--radius) var(--radius) 0 0;
-    }
-
-    .project-card.featured .card-visual .project-video,
-    .project-card.featured .card-visual .project-hero-img {
-      width: 100%;
-      display: block;
-      min-height: 320px;
-      max-height: 56vh;
-      object-fit: cover;
-      border-radius: var(--radius) var(--radius) 0 0;
-      box-shadow: none;
-      background: #000;
-    }
-
-    .project-card.featured .card-body {
-      flex: 1;
-      min-width: 0;
-      padding: 2rem 2.5rem 2.5rem;
-    }
-
-    .project-card.featured .card-visual .featured-badge {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      z-index: 2;
-    }
-
-    .project-card.featured .card-visual {
-      position: relative;
-    }
-
-    .card-index {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-
-    .card-tags {
+    .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
+      gap: .35rem 1.1rem;
+      justify-content: flex-end;
     }
-
-    .tag {
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 0.3rem 0.75rem;
-      border-radius: 50px;
-      letter-spacing: 0.03em;
-      border: 1px solid rgba(108,99,255,0.15);
-    }
-
-    .card-title {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      margin-bottom: 0.9rem;
-      color: var(--text);
-    }
-
-    .project-card.featured .card-title {
-      font-size: 1.6rem;
-    }
-
-    .card-desc {
+    .filters button {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-size: .82rem;
+      letter-spacing: .04em;
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.8;
-      margin-bottom: 1.75rem;
-      flex: 1;
+      padding: .2rem 0;
+    }
+    .filters button[aria-pressed="true"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
-    .courtready-visuals {
+    .gallery {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      margin: -2rem -2rem 1.25rem -2rem;
-      padding: 0;
-      border-radius: var(--radius) var(--radius) 0 0;
-      overflow: hidden;
-    }
-
-    .courtready-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 0;
-      border: none;
-      object-fit: cover;
-      object-position: top;
-      max-height: 360px;
-    }
-
-    .courtready-visuals .courtready-img:first-child { border-radius: var(--radius) 0 0 0; }
-    .courtready-visuals .courtready-img:last-child { border-radius: 0 var(--radius) 0 0; }
-    .courtready-visuals .courtready-img:only-child { border-radius: var(--radius) var(--radius) 0 0; }
-
-    @media (max-width: 640px) {
-      .courtready-visuals { grid-template-columns: 1fr; margin: -2rem -2rem 1rem -2rem; }
-      .courtready-img { max-height: 220px; border-radius: 0 !important; }
-      .courtready-visuals .courtready-img:first-child { border-radius: var(--radius) var(--radius) 0 0 !important; }
-    }
-
-    /* Sensci Cricket: one image at a time, cycling teaser (height matches CourtReady card) */
-    .cricket-teaser {
-      position: relative;
-      margin-top: -2rem;
-      margin-right: -2rem;
-      margin-bottom: 1.25rem;
-      margin-left: -2rem;
-      border-radius: var(--radius) var(--radius) 0 0;
-      overflow: hidden;
-      width: calc(100% + 4rem);
-      max-width: calc(100% + 4rem);
-      height: 360px !important;
-      min-height: 360px;
-      max-height: 360px;
-      aspect-ratio: auto;
-      background: var(--card-bg, #0f0f0f);
-    }
-    .cricket-teaser__slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      opacity: 0;
-    }
-    .cricket-teaser__slide--1 { animation: cricket-teaser-1 16s ease-in-out infinite; }
-    .cricket-teaser__slide--2 { animation: cricket-teaser-2 16s ease-in-out infinite; }
-    .cricket-teaser__slide--3 { animation: cricket-teaser-3 16s ease-in-out infinite; }
-    .cricket-teaser__slide--4 { animation: cricket-teaser-4 16s ease-in-out infinite; }
-    @keyframes cricket-teaser-1 {
-      0%, 22% { opacity: 1; }
-      27%, 100% { opacity: 0; }
-    }
-    @keyframes cricket-teaser-2 {
-      0%, 22% { opacity: 0; }
-      27%, 47% { opacity: 1; }
-      52%, 100% { opacity: 0; }
-    }
-    @keyframes cricket-teaser-3 {
-      0%, 47% { opacity: 0; }
-      52%, 72% { opacity: 1; }
-      77%, 100% { opacity: 0; }
-    }
-    @keyframes cricket-teaser-4 {
-      0%, 72% { opacity: 0; }
-      77%, 100% { opacity: 1; }
-    }
-    @media (max-width: 640px) {
-      .cricket-teaser { margin-bottom: 1rem; height: 220px !important; min-height: 220px; max-height: 220px; }
-    }
-
-    .card-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-    }
-
-    .meta-label {
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.7rem;
-    }
-
-    .meta-value { color: var(--text); font-weight: 500; }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--accent2);
-      margin-top: 1.25rem;
-      transition: gap var(--transition), color var(--transition);
-    }
-
-    .card-link:hover { gap: 0.75rem; color: #fff; }
-
-    .card-link i { font-size: 0.75rem; transition: transform var(--transition); }
-    .card-link:hover i { transform: translateX(3px); }
-
-    .featured-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(255,255,255,0.96);
-      border: 1px solid rgba(0,0,0,0.08);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.4rem 0.9rem;
-      border-radius: 50px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-    }
-
-    .stat-pill {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      width: 100%;
-      text-align: right;
-    }
-
-    .stat-pill .num {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .stat-pill .lbl {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    /* ─── ABOUT ───────────────────────────────── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(1rem, 2.4vw, 2.4rem);
+      row-gap: clamp(3.5rem, 8vw, 7rem);
       align-items: start;
     }
+    .piece { grid-column: span 5; }
+    .piece--wide { grid-column: span 7; }
+    .piece--narrow { grid-column: span 4; }
+    .piece--full { grid-column: 1 / -1; }
+    .piece--offset { margin-top: clamp(2rem, 8vw, 7rem); }
+    .piece--offset-sm { margin-top: clamp(1rem, 4vw, 3.5rem); }
+    .piece[hidden] { display: none; }
 
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      font-size: 0.95rem;
-      line-height: 1.85;
-    }
-
-    .about-text p strong { color: var(--text); font-weight: 600; }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.5rem;
-    }
-
-    .skill-chip {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.78rem;
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
-      transition: color var(--transition), border-color var(--transition);
-    }
-
-    .skill-chip:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
-
-    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .timeline-item {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    .timeline-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--accent);
-      border-radius: 50%;
-      margin-top: 0.55rem;
-      flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(108,99,255,0.5);
-    }
-
-    .timeline-year {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent2);
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-
-    .timeline-sub { font-size: 0.8rem; color: var(--muted); }
-
-    /* ─── CONTACT ─────────────────────────────── */
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 3.5rem;
-      text-align: center;
+    .media {
       position: relative;
       overflow: hidden;
+      background: var(--paper-2);
     }
-
-    .contact-box::before {
-      content: '';
-      position: absolute;
-      bottom: -30%;
-      right: -10%;
-      width: 50vw;
-      height: 50vw;
-      background: radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .contact-box h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      max-width: 500px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.8;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    /* ─── FOOTER ──────────────────────────────── */
-    footer {
-      padding: 2rem clamp(1.5rem, 5vw, 4rem);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    footer p {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .footer-icons {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .footer-icons a {
-      width: 36px; height: 36px;
-      display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      color: var(--muted);
-      font-size: 0.85rem;
-      transition: color var(--transition), border-color var(--transition);
-    }
-
-    .footer-icons a:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
-
-    /* ─── PUBLICATIONS ────────────────────────── */
-    .pub-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
-
-    .pub-list-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .pub-item {
-      display: block;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.1rem;
-      transition: border-color var(--transition), background var(--transition);
-      cursor: pointer;
-    }
-
-    .pub-item:hover {
-      border-color: rgba(108,99,255,0.35);
-      background: rgba(108,99,255,0.06);
-    }
-
-    .pub-venue {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--accent2);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.3rem;
-    }
-
-    .pub-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 0.25rem;
-    }
-
-    .pub-authors {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .pub-abstract {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.65;
-      border-top: 1px solid var(--border);
-      padding-top: 0.5rem;
-      margin-top: 0.25rem;
-    }
-
-    /* ─── SITE PREVIEW ────────────────────────── */
-    .site-preview-link {
-      display: block;
+    .media img,
+    .media video {
       width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      transition: border-color var(--transition), transform var(--transition);
-      background: var(--surface2);
-    }
-
-    .site-preview-link:hover {
-      border-color: rgba(108,99,255,0.4);
-      transform: translateY(-2px);
-    }
-
-    .site-preview-img {
-      width: 100%;
-      display: block;
-      height: 160px;
+      height: 100%;
       object-fit: cover;
-      object-position: top;
+      transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity .7s ease, filter .7s ease;
     }
+    .media--land { aspect-ratio: 16 / 10; }
+    .media--wide { aspect-ratio: 16 / 9; }
+    .media--portrait { aspect-ratio: 4 / 5; }
+    .media--square { aspect-ratio: 1 / 1; }
+    .media--tall { aspect-ratio: 3 / 4; }
+    .media--app {
+      aspect-ratio: 4 / 3;
+      background: #bfeee4;
+    }
+    .media--app img { object-fit: contain; }
+    .piece:hover .media > img:first-child,
+    .piece:hover .media > video { transform: scale(1.045); }
 
-    .site-preview-link.preview-fallback .site-preview-img { display: none; }
+    .swap img + img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    .swap:hover img + img,
+    .swap:focus-within img + img,
+    .swap.is-swapped img + img { opacity: 1; }
+    .swap.is-swapped .swap-note { opacity: 0; }
+    .swap { cursor: pointer; }
+    .swap-note {
+      position: absolute;
+      left: .9rem;
+      bottom: .9rem;
+      z-index: 2;
+      padding: .35rem .6rem;
+      background: rgba(17,17,17,.72);
+      color: var(--cream);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity .4s ease;
+    }
+    .swap:hover .swap-note { opacity: 0; }
 
-    .site-preview-link.preview-fallback {
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .55rem;
+    }
+    .pair .media { aspect-ratio: 4 / 5; }
+
+    .photo-rank {
+      aspect-ratio: 4 / 5;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(255,255,255,.55), transparent 38%),
+        linear-gradient(160deg, #ddd4c6 0%, #cfc4b4 55%, #b9ad9c 100%);
+      color: var(--ink);
+      padding: clamp(1.2rem, 3vw, 2rem);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 90px;
-      font-size: 0.85rem;
-      color: var(--accent2);
-      font-weight: 500;
-      gap: 0.4rem;
+      flex-direction: column;
+      justify-content: space-between;
     }
+    .photo-rank .rank-label {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .photo-rank .rank-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.4vw, 3.1rem);
+      line-height: .98;
+      letter-spacing: -.03em;
+      max-width: 9ch;
+    }
+    .photo-rank ol {
+      list-style: none;
+      border-top: 1px solid rgba(17,17,17,.22);
+    }
+    .photo-rank li {
+      display: grid;
+      grid-template-columns: 2.4rem 1fr auto;
+      gap: .6rem;
+      align-items: baseline;
+      padding: .65rem 0;
+      border-bottom: 1px solid rgba(17,17,17,.16);
+      font-size: .78rem;
+    }
+    .photo-rank li span { color: var(--muted); }
+    .photo-rank li b { font-weight: 500; }
 
-    .site-preview-label {
-      padding: 0.55rem 0.85rem;
-      font-size: 0.75rem;
-      color: var(--accent2);
-      font-weight: 500;
+    .caption {
       display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface2);
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-top: .85rem;
+    }
+    .caption h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2vw, 1.85rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .caption .tags {
+      font-size: .78rem;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .blurb {
+      margin-top: .55rem;
+      max-width: 46rem;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+    details.more {
+      margin-top: .7rem;
+      font-size: .84rem;
+      color: var(--muted);
+    }
+    details.more summary {
+      cursor: pointer;
+      color: var(--ink);
+      width: fit-content;
+      list-style: none;
+      border-bottom: 1px solid var(--ink);
+      font-size: .76rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more[open] summary::after { content: " −"; }
+    details.more:not([open]) summary::after { content: " +"; }
+    details.more .more-body { padding-top: .8rem; max-width: 48rem; line-height: 1.7; }
+    details.more p + p { margin-top: .7rem; }
+    details.more ul { margin: .6rem 0 .2rem 1.1rem; }
+    details.more a.link,
+    .blurb a.link,
+    .text-link {
+      color: var(--ink);
+      border-bottom: 1px solid currentColor;
     }
 
-    .project-video {
+    .index-row {
+      display: grid;
+      grid-template-columns: 4rem 1fr auto;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .index-row:last-child { border-bottom: 1px solid var(--line); }
+    .index-row .num { color: var(--muted); font-size: .8rem; }
+    .index-row h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      letter-spacing: -0.02em;
+    }
+    .index-row p { color: var(--muted); font-size: .86rem; margin-top: .25rem; max-width: 52rem; }
+    .index-row .tags { font-size: .76rem; white-space: nowrap; }
+    .research-list { margin-top: 1rem; }
+
+    /* About */
+    .about {
+      background: var(--ink);
+      color: var(--cream);
+      padding: clamp(5rem, 11vh, 8rem) clamp(1.1rem, 3vw, 2.6rem);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .about .kicker { color: rgba(244,240,232,.55); }
+    .about h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.3vw, 4.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+    .about-copy {
+      margin-top: 2rem;
+      display: grid;
+      gap: 1rem;
+      max-width: 42rem;
+      color: rgba(244,240,232,.74);
+      font-size: .92rem;
+      line-height: 1.75;
+    }
+    .about-copy strong { color: var(--cream); font-weight: 500; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem 1rem;
+      margin-top: 2.4rem;
+    }
+    .stats div {
+      border-top: 1px solid rgba(244,240,232,.22);
+      padding-top: .7rem;
+    }
+    .stats b {
       display: block;
-      width: 100%;
-      height: auto;
-      min-height: 280px;
-      border-radius: var(--radius);
-      box-shadow: 0 12px 30px rgba(15,23,42,0.12);
-      background: #000;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+    .stats span {
+      display: block;
+      margin-top: .35rem;
+      font-size: .74rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(244,240,232,.6);
+    }
+    .timeline { display: grid; gap: 0; }
+    .timeline-label {
+      font-size: .74rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(244,240,232,.5);
+      margin: 0 0 .6rem;
+    }
+    .timeline-label + .timeline-label,
+    .timeline .group + .timeline-label { margin-top: 2rem; }
+    .t-item {
+      padding: .95rem 0;
+      border-top: 1px solid rgba(244,240,232,.16);
+    }
+    .t-item .year {
+      font-size: .74rem;
+      letter-spacing: .06em;
+      color: rgba(244,240,232,.55);
+    }
+    .t-item .role {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      line-height: 1.15;
+      margin-top: .15rem;
+    }
+    .t-item .where {
+      margin-top: .2rem;
+      font-size: .8rem;
+      color: rgba(244,240,232,.62);
     }
 
-    /* ─── RESPONSIVE ──────────────────────────── */
+    /* Contact */
+    .contact {
+      padding: clamp(4.5rem, 10vh, 7rem) clamp(1.1rem, 3vw, 2.6rem) 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 0 calc(-1 * clamp(1.1rem, 3vw, 2.6rem));
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee span {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 9vw, 8.5rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      padding-right: .35em;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .contact-line {
+      margin: 1.6rem auto 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+    }
+    .contact p.invite {
+      margin: 1rem auto 0;
+      max-width: 34rem;
+      color: var(--muted);
+    }
+    .contact-links {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .8rem 1.8rem;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .contact-links a { border-bottom: 1px solid var(--ink); padding-bottom: .15rem; }
+    footer {
+      margin-top: 4rem;
+      padding: 1.4rem clamp(1.1rem, 3vw, 2.6rem);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: .75rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
     @media (max-width: 900px) {
-      .project-card.featured .card-visual .project-video,
-      .project-card.featured .card-visual .project-hero-img {
-        height: 360px;
-        min-height: 360px;
-        max-height: 360px;
-      }
-      .project-card.featured .card-body { padding: 1.5rem 1.5rem 2rem; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-lead { font-size: 1.25rem; max-width: 100%; }
+      .hero h1 { font-size: clamp(2.9rem, 14vw, 4.5rem); }
+      .hero-meta { flex-direction: column; gap: .25rem; font-size: .7rem; }
       .nav-links { display: none; }
-      .nav-toggle { display: flex; }
-      nav.nav--open .nav-links {
+      .nav-toggle { display: block; }
+      .nav.open .nav-links {
         display: flex;
         flex-direction: column;
-        align-items: stretch;
-        text-align: left;
         position: fixed;
-        top: 0;
-        right: 0;
-        width: 280px;
-        max-width: 85vw;
-        height: 100vh;
-        background: #fff;
-        padding: 5rem 0 2rem;
-        box-shadow: -4px 0 24px rgba(0,0,0,.12);
-        z-index: 99;
-        border-left: 1px solid var(--border);
+        inset: 0;
+        background: #111;
+        color: var(--cream);
+        mix-blend-mode: normal;
+        align-items: center;
+        justify-content: center;
+        gap: 1.6rem;
+        font-family: var(--serif);
+        font-size: 2.4rem;
       }
-      nav.nav--open .nav-links li { width: 100%; }
-      nav.nav--open .nav-links a { display: block; padding: 14px 1.5rem; font-size: 0.9375rem; border-bottom: 1px solid var(--border); }
-      nav.nav--open .nav-links a:last-child { border-bottom: 0; }
-      nav.nav--open .nav-toggle::before { content: 'Close'; }
+      .nav.open { mix-blend-mode: normal; }
+      .nav.open .nav-brand,
+      .nav.open .nav-toggle { position: relative; z-index: 2; }
+    .nav.open .nav-links a { font-size: 2.4rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-media { inset: 0; opacity: .55; }
+      .hero-media::after {
+        background: linear-gradient(0deg, #111 8%, rgba(17,17,17,.35) 70%);
+      }
+      .piece,
+      .piece--wide,
+      .piece--narrow,
+      .piece--full { grid-column: 1 / -1; }
+      .piece--offset,
+      .piece--offset-sm { margin-top: 0; }
+      .gallery { row-gap: 3.4rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .caption { flex-direction: column; gap: .25rem; }
+      .index-row { grid-template-columns: 2.4rem 1fr; }
+      .index-row .tags { grid-column: 2; }
+      .work-head { flex-direction: column; align-items: flex-start; }
+      .filters { justify-content: flex-start; }
+      .scroll-cue { display: none; }
     }
-    @media (max-width: 640px) {
-      nav { padding: 0 1rem; }
-      .hero { padding: 5rem 1rem 3rem; min-height: 85vh; }
-      .hero h1 { font-size: clamp(1.75rem, 8vw, 2.5rem); margin-bottom: 1rem; }
-      .hero-subtitle { font-size: 0.9375rem; margin-bottom: 1.5rem; }
-      .hero-cta { gap: 0.75rem; }
-      .projects-grid { gap: 1.25rem; }
-      .project-card { padding: 1.5rem 1.25rem 1.5rem; }
-      .project-card.featured .card-body { padding: 1.25rem 1.25rem 1.75rem; }
-      .card-title { font-size: 1.2rem; }
-      .card-desc { font-size: 0.875rem; }
-      .card-meta, .meta-row { font-size: 0.75rem; }
-      .contact-box { padding: 1.75rem 1rem; }
-      .contact-links { flex-direction: column; }
-      .contact-links .btn { width: 100%; justify-content: center; }
-      footer { padding: 1.5rem 1rem; gap: 0.75rem; }
-      .footer-icons a { width: 40px; height: 40px; }
-    }
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 2.4rem; }
-      .contact-box { padding: 2rem 1.5rem; }
-    }
-    @media (max-width: 480px) {
-      .hero { padding: 4.5rem 0.75rem 2.5rem; min-height: 80vh; }
-      .hero-eyebrow { font-size: 0.7rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-media img,
+      .marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .media img, .media video { transition: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ─── NAV ─────────────────────────────────── -->
-  <nav id="main-nav">
-    <div class="nav-inner">
-      <a class="nav-brand" href="#top">Soheil&nbsp;Kianzad</a>
-      <button type="button" class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('main-nav').classList.toggle('nav--open')"></button>
-      <ul class="nav-links">
-        <li><a href="#top" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Home</a></li>
-        <li><a href="#products" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Products</a></li>
-        <li><a href="projects.html" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Projects</a></li>
-        <li><a href="publications.html" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Publications</a></li>
-        <li><a href="#about" onclick="document.getElementById('main-nav').classList.remove('nav--open')">About</a></li>
-        <li><a href="contact.html" onclick="document.getElementById('main-nav').classList.remove('nav--open')">Contact</a></li>
-      </ul>
-    </div>
+  <nav class="nav" id="main-nav" aria-label="Primary">
+    <a class="nav-brand" href="#top">Soheil Kianzad</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
   </nav>
 
-  <!-- ─── HERO ─────────────────────────────────── -->
-  <div class="hero">
-    <p class="hero-eyebrow">Ph.D. · HCI · Applied ML · Product</p>
-    <h1>Building the<br>interface between<br><span class="highlight">humans and machines.</span></h1>
-    <p class="hero-subtitle">
-      I design agentic pen and AI experiences for knowledge work, and ship hardware and software across foldable PCs, civic tech, and embodied learning — Huawei (MateBook Fold input), CourtReady &amp; CaseCheck, SensciLab (MagicPen, Brushi &amp; Cricket).
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#products"><i class="fa-solid fa-layer-group"></i> See products</a>
-      <a class="btn btn-outline" href="contact.html"><i class="fa-regular fa-envelope"></i> Say hello</a>
+  <header class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <img src="Gallery/work/magicpen.jpg" alt="">
     </div>
-  </div>
-
-  <!-- ─── PRODUCTS ─────────────────────────────── -->
-  <section id="products">
-    <div class="section-inner">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Products</h2>
-        </div>
+    <div class="hero-copy">
+      <h1>Hi, I’m Soheil.<br><em>I build AI</em><br>interactions.</h1>
+      <p class="hero-lead">A research engineer turning emerging AI into interfaces people can see, touch, and trust.</p>
+      <div class="hero-meta">
+        <span>Senior Research Engineer · Huawei HMI Lab</span>
+        <span>PhD, Computer Science (HCI) · UBC</span>
+        <span>Founder · SensciLab</span>
       </div>
+    </div>
+    <a class="scroll-cue" href="#work">Scroll to explore ↓</a>
+  </header>
 
-      <div class="projects-grid">
+  <section class="statement" aria-label="Introduction">
+    <p class="kicker">Human–machine interaction ㆍ Generative AI ㆍ Haptics</p>
+    <p>I connect research, interaction, and engineering to make intelligent systems feel human.</p>
+    <p class="sub">From foldable computers and haptic pens to generative photo editing and on-device vision, I prototype end to end, ship what works, and study how people collaborate with intelligent systems.</p>
+  </section>
 
-      <!-- PRODUCT 1 — Huawei MateBook Fold -->
-      <div class="project-card featured">
-        <div class="card-visual">
-          <video
-            class="project-video"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="auto"
-            aria-label="MateBook Fold virtual keyboard demo"
-          >
+  <section class="work" id="work">
+    <div class="work-head">
+      <h2>Selected Work</h2>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="genai" aria-pressed="false">Generative AI</button>
+        <button type="button" data-filter="product" aria-pressed="false">Products</button>
+        <button type="button" data-filter="haptics" aria-pressed="false">Haptics</button>
+        <button type="button" data-filter="research" aria-pressed="false">Research</button>
+      </div>
+    </div>
+
+    <div class="gallery">
+
+      <article class="piece piece--wide reveal" data-tags="genai research">
+        <div class="media media--land swap" tabindex="0">
+          <img src="Gallery/work/living-original.jpg" alt="Living room before a generative edit" loading="lazy">
+          <img src="Gallery/work/living-edited.jpg" alt="The same living room after rearranging the furniture with generative editing" loading="lazy">
+          <span class="swap-note">Hover or tap to see the edit</span>
+        </div>
+        <div class="caption">
+          <h3>Controllable Generative Image Editing</h3>
+          <span class="tags">Generative AI ㆍ Interaction ㆍ Mobile</span>
+        </div>
+        <p class="blurb">Most editors flatten a prompt into a new picture. This work keeps the structure behind each edit, so a result stays controllable, reversible, and reusable.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>Five connected approaches form a control layer that sits outside any single image model:</p>
+            <ul>
+              <li><strong>Fast preview</strong> — feedback before committing to a full generation.</li>
+              <li><strong>Version control</strong> — edits branch from earlier results instead of overwriting them.</li>
+              <li><strong>Supporting references</strong> — other photos supply detail a prompt cannot reconstruct, each with an explicit role.</li>
+              <li><strong>Structured prompt controls</strong> — intent becomes adjustable parameters such as position, scale, color, and strength.</li>
+              <li><strong>Editable mask islands</strong> — each changed region becomes its own object that can be turned off, erased, moved, or combined. Final image = original + selected islands.</li>
+            </ul>
+            <p>Prototyped as a web editor and an iPhone app, including phone flows for object layers, sky replacement, and room edits.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--narrow piece--offset reveal" data-tags="genai">
+        <div class="pair">
+          <div class="media swap">
+            <img src="Gallery/work/physics-friends.jpg" alt="Two friends standing on a path" loading="lazy">
+            <img src="Gallery/work/physics-catch.jpg" alt="One friend reacting by catching an object" loading="lazy">
+          </div>
+          <div class="media">
+            <img src="Gallery/work/physics-jump.jpg" alt="Two people jumping in a park as a generated reaction" loading="lazy">
+          </div>
+        </div>
+        <div class="caption">
+          <h3>Physics-Triggered Generative Moments</h3>
+          <span class="tags">Generative AI ㆍ Physics ㆍ Play</span>
+        </div>
+        <p class="blurb">A physics engine decides when and where. Generative AI decides what happens. A still photo becomes a playable scene and a shareable GIF.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>The photo is read for people, body parts, and objects. A user flicks an object through the scene. When it reaches someone, that contact triggers a generated reaction — a catch, a jump, a flinch — and the motion continues from the new pose.</p>
+            <p>The phone demo lets a flick decide the reaction. A wallpaper version responds to blowing, tapping, and shaking. Only the affected subject is regenerated, so the rest of the photograph stays intact.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--wide reveal" data-tags="product haptics">
+        <div class="media media--wide">
+          <video autoplay loop muted playsinline preload="metadata" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
             <source src="Gallery/huawei-matebook-fold-ultimate-design-virtual-keyboard.mp4" type="video/mp4">
-            Your browser does not support the video tag.
           </video>
         </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag">Human–Machine Interaction</span>
-            <span class="tag">Applied ML</span>
-            <span class="tag">Haptics</span>
+        <div class="caption">
+          <h3>Virtual Keyboard &amp; Trackpad, MateBook Fold</h3>
+          <span class="tags">Product ㆍ HCI ㆍ Haptics ㆍ Applied ML</span>
+        </div>
+        <p class="blurb">Led research, design, and validation of Huawei’s production virtual keyboard and trackpad for the 18-inch MateBook Fold. User satisfaction moved from −55% NSS in early beta to 49.3% at launch.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>The hard problems were accidental touch, missing tactile feedback, slow typing, reach, and fatigue. The system combines resting-hand and palm rejection, haptic confirmation for key presses and boundaries, and an adaptive Gaussian model that learns each person’s typing pattern.</p>
+            <p>Under the hood: touch-offset models, language models for blind typing, multimodal state machines for pointing, and the first HarmonyOS virtual trackpad experience. Typing efficiency improved by 15%, with 5+ related patents.</p>
+            <p><a class="link" href="https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/" target="_blank" rel="noopener">MateBook Fold Ultimate Design</a></p>
           </div>
-          <h3 class="card-title">Advanced Virtual Keyboard &amp; Trackpad for Foldable PCs</h3>
-          <p class="card-desc">
-            Led research, design, and system validation of Huawei's first production <strong style="color:var(--text)">virtual keyboard + trackpad</strong>
-            for the <strong style="color:var(--text)">MateBook Fold 非凡大师 (Ultimate Design)</strong>, an 18&quot; HarmonyOS foldable PC.<br><br>
-            <strong style="color:var(--text)">Key challenges:</strong> accidental touch, lack of haptic feedback, slow typing (20–30 WPM), ergonomic strain, and fatigue on long sessions.<br><br>
-            <strong style="color:var(--text)">Our solutions:</strong> resting-hand &amp; palm rejection, haptic confirmation for key presses and boundaries, and an adaptive Gaussian model that learns individual typing patterns in real time.<br><br>
-            Under the hood: Gaussian touch‑offset models, language models for blind typing, multimodal state machines for precise pointing, and deep learning for accidental-touch suppression — with haptic, audio, and visual feedback for natural typing.
-          </p>
-          <div class="card-meta">
-            <div class="meta-row">
-              <span class="meta-label">Client</span>
-              <span class="meta-value">Huawei Technologies · 2012 Labs</span>
+        </details>
+      </article>
+
+      <article class="piece piece--narrow piece--offset-sm reveal" data-tags="genai">
+        <div class="media media--portrait">
+          <img src="Gallery/work/sketch-whale.jpg" alt="Sailing ship with a whale generated into the scene" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Sketch-First Fast Preview</h3>
+          <span class="tags">Generative AI ㆍ Sketch ㆍ Preview</span>
+        </div>
+        <p class="blurb">A phone flow where people pick a photo, sketch the edit, move, resize, and rotate objects, then hand that sketch to image generation. The sketch is the control layer; the generated photograph comes after.</p>
+      </article>
+
+      <article class="piece piece--narrow reveal" data-tags="haptics product research">
+        <div class="media media--portrait">
+          <img src="Gallery/work/uist.jpg" alt="MagicPen demonstration at UIST with haptic drawing on a tablet" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>MagicPen</h3>
+          <span class="tags">Haptics ㆍ Embodied AI ㆍ Learning</span>
+        </div>
+        <p class="blurb">I founded SensciLab and built MagicPen from scratch: force feedback on a tablet, for drawing, learning, and working with an AI agent.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>MagicPen combines 2.5D force feedback, vibrotactile output, voice and gesture input, and expressive feedback on Apple Pencil and iPad. With shared control, a person can draw freely and feel haptic guidance pull them back toward an AI-generated path.</p>
+            <p>SenseiPen lets people ask by voice, point with the pen, and receive answers through haptics and visuals. The work includes agentic pen interactions for knowledge work in documents, spreadsheets, and presentations.</p>
+            <p>
+              <a class="link" href="https://dl.acm.org/doi/full/10.1145/3706599.3720173" target="_blank" rel="noopener">CHI 2025 — Feel the Connection</a><br>
+              <a class="link" href="https://dl.acm.org/doi/abs/10.1145/3672539.3686753" target="_blank" rel="noopener">UIST 2024 — MagicDraw</a><br>
+              <a class="link" href="https://dl.acm.org/doi/abs/10.1145/3313831.3376134" target="_blank" rel="noopener">CHI 2020 — Phasking on Paper, Honorable Mention</a><br>
+              <a class="link" href="https://senscilab.com/" target="_blank" rel="noopener">SensciLab</a>
+            </p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--wide piece--offset-sm reveal" data-tags="genai research">
+        <div class="media media--land">
+          <img src="Gallery/work/emotion.jpg" alt="Calm portrait with flowing lines suggesting sensed emotion" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Explainable Emotional Modeling</h3>
+          <span class="tags">On-device AI ㆍ Vision ㆍ Emotion</span>
+        </div>
+        <p class="blurb">An on-device vision-language model reads facial landmarks and movement, describes the visible cues, and names the emotion with an explanation a person can check.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>The pipeline detects the face and its landmarks, turns motion into semantic descriptors such as a raised lip corner, reduced eye openness, or a tilted head, and asks the model to reason from those cues. Landmark overlays and a short history of previous readings make changes over time visible.</p>
+            <p>Built on the on-device FastVLM app, with predictions processed locally.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--narrow reveal" data-tags="product">
+        <div class="media media--app">
+          <img src="Gallery/work/brushi-2.jpg" alt="Brushi coloring app where the AI companion responds to a child's drawing" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Brushi — Kids Coloring &amp; Learning Games</h3>
+          <span class="tags">Product ㆍ Kids ㆍ Creative AI</span>
+        </div>
+        <p class="blurb">Kids Coloring &amp; Learning Games: a private, ad-free coloring app from SensciLab. Brushi, its AI companion, responds to what children draw and introduces words through play.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>More than 150 coloring pages across themes such as animals, dinosaurs, ocean, and music, plus free drawing. It works offline, with no accounts and no data collected from children.</p>
+            <p><a class="link" href="https://apps.apple.com/ca/app/kids-coloring-learning-games/id6768167587" target="_blank" rel="noopener">Kids Coloring &amp; Learning Games on the App Store</a><br>
+            <a class="link" href="https://senscilab.com/brushi/" target="_blank" rel="noopener">Brushi at SensciLab</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--wide reveal" data-tags="genai">
+        <div class="media media--wide swap" tabindex="0">
+          <img src="Gallery/work/desert.jpg" alt="Desert landscape under a pale sky" loading="lazy">
+          <img src="Gallery/work/desert-night.jpg" alt="Night sky used as a replacement sky" loading="lazy">
+          <span class="swap-note">Hover or tap to change the sky</span>
+        </div>
+        <div class="caption">
+          <h3>Scene Editing &amp; Structured Controls</h3>
+          <span class="tags">Generative AI ㆍ Photo Editing</span>
+        </div>
+        <p class="blurb">Local scene controls for changing a sky, adjusting a crowd, recoloring clothing, or rearranging a room, with per-object choices instead of rewriting a prompt for every small change.</p>
+      </article>
+
+      <article class="piece piece--narrow piece--offset reveal" data-tags="genai research">
+        <div class="pair">
+          <div class="media" style="aspect-ratio: 1 / 1;">
+            <img src="Gallery/work/vision-normals.jpg" alt="Surface normals estimated on the device for an indoor scene" loading="lazy">
+          </div>
+          <div class="media" style="aspect-ratio: 1 / 1;">
+            <img src="Gallery/work/vision-segment.jpg" alt="Street scene segmentation produced on the device" loading="lazy">
+          </div>
+        </div>
+        <div class="caption">
+          <h3>On-Device Generative Vision</h3>
+          <span class="tags">On-device AI ㆍ iPhone ㆍ Vision</span>
+        </div>
+        <p class="blurb">iPhone experiments that run perception and generation on the device: depth, surface normals, scene segmentation, finding an object from a description, image editing, and text-to-image.</p>
+      </article>
+
+      <article class="piece piece--wide reveal" data-tags="haptics product">
+        <div class="media media--land">
+          <img src="Gallery/work/cricket.jpg" alt="Cricket haptic wellness device" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Cricket</h3>
+          <span class="tags">Haptics ㆍ Wellness ㆍ SensciLab</span>
+        </div>
+        <p class="blurb">A SensciLab haptic device for vibroacoustic therapy, shaped to produce gentle acoustic vibration for relaxation and focus.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p><a class="link" href="https://senscilab.com/" target="_blank" rel="noopener">SensciLab — Cricket and MagicPen</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--narrow reveal" data-tags="genai">
+        <div class="media photo-rank" role="img" aria-label="Illustration of Smart Photo ranking Live Photo frames against a reference expression">
+          <p class="rank-label">SmartPhoto · On device</p>
+          <p class="rank-title">Find the closest expression.</p>
+          <ol>
+            <li><span>01</span> Reference expression</li>
+            <li><span>02</span> Live Photo frames</li>
+            <li><span>03</span> Landmark geometry and expression embeddings</li>
+          </ol>
+        </div>
+        <div class="caption">
+          <h3>Smart Photo</h3>
+          <span class="tags">On-device AI ㆍ Photography</span>
+        </div>
+        <p class="blurb">An iPhone prototype that ranks candidate photos, and every frame of a Live Photo, against a reference expression. It compares facial landmark geometry with learned expression embeddings, on the device.</p>
+      </article>
+
+      <article class="piece piece--narrow piece--offset-sm reveal" data-tags="product">
+        <div class="media media--land">
+          <img src="Gallery/work/courtready.jpg" alt="CourtReady Academy course page" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>CourtReady</h3>
+          <span class="tags">Civic Tech ㆍ Language Models</span>
+        </div>
+        <p class="blurb">Co-founded CourtReady.ca, with free legal tools and education for Canadians. A hybrid retrieval system supports limitation-period calculators, flight-disruption tools, and small-claims workflows.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p><a class="link" href="https://courtready.ca" target="_blank" rel="noopener">CourtReady.ca</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--wide reveal" data-tags="genai product">
+        <div class="media media--wide">
+          <img src="Gallery/work/xiaoyi.jpg" alt="Xiaoyi Work assistant interface for documents, presentations, and analysis" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Xiaoyi Work Skills</h3>
+          <span class="tags">Agentic AI ㆍ Creation</span>
+        </div>
+        <p class="blurb">Skills for an AI work assistant covering image editing, rapid creation from an intent canvas, and export of interactive HTML.</p>
+      </article>
+
+      <article class="piece piece--narrow reveal" data-tags="product">
+        <div class="media media--land">
+          <img src="Gallery/casecheck-findings.png" alt="CaseCheck findings on fictitious citations and AI misuse in Canadian court decisions" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>CaseCheck</h3>
+          <span class="tags">Legal Tech ㆍ AI Safety</span>
+        </div>
+        <p class="blurb">A browser tool that checks citations in legal submissions against CanLII, helping catch fictitious or AI-hallucinated cases. Documents stay in the browser.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p><a class="link" href="https://casecheck.courtready.ca/" target="_blank" rel="noopener">Try CaseCheck</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece piece--full reveal" data-tags="research haptics">
+        <p class="kicker" style="margin-bottom:.4rem">Earlier research</p>
+        <div class="research-list">
+          <div class="index-row">
+            <span class="num">01</span>
+            <div>
+              <h3>Coiled Nylon Actuators &amp; Artificial Muscle</h3>
+              <p>M.Sc. research at the UBC Molecular Mechatronics Lab on thermally driven coiled nylon actuators, variable stiffness, and cooling strategies.</p>
             </div>
-            <div class="meta-row">
-              <span class="meta-label">Shipped</span>
-              <span class="meta-value">MateBook Fold · 2025</span>
+            <span class="tags">Research ㆍ Mechatronics</span>
+          </div>
+          <div class="index-row">
+            <span class="num">02</span>
+            <div>
+              <h3>Force Feedback for Grounding in Collaborative Learning</h3>
+              <p>How shared tactile evidence helps pairs of learners build mutual understanding, studied across pressure, collision, and electrostatics with haptic devices.</p>
             </div>
-            <div class="meta-row">
-              <span class="meta-label">Impact</span>
-              <span class="meta-value">NSS 49.3% (from −55%) · +15% typing efficiency · 5+ patents</span>
+            <span class="tags">Haptics ㆍ Learning</span>
+          </div>
+          <div class="index-row">
+            <span class="num">03</span>
+            <div>
+              <h3>Accountability-Aware Voice Interfaces</h3>
+              <p>With Samsung Research Canada, a framework for home-appliance voice interfaces that balances automation, recommendation, instruction, and direct commands. Hidden-feature discovery rose 30%, and user errors fell 20%.</p>
             </div>
+            <span class="tags">Voice ㆍ HCI</span>
           </div>
-          <div class="pub-list">
-            <p class="pub-list-label">Related patents</p>
-            <a class="pub-item" href="https://scholar.google.com/citations?user=VmXzPpIAAAAJ&hl=en" target="_blank" rel="noopener">
-              <div class="pub-venue">2026 · US Patent App. 19/407,092</div>
-              <div class="pub-title">Methods and systems for multimodal dragging interactions with virtual objects</div>
-              <div class="pub-authors">R Mohi, C Yan, S Kianzad, W Li</div>
-            </a>
-            <a class="pub-item" href="https://scholar.google.com/citations?user=VmXzPpIAAAAJ&hl=en" target="_blank" rel="noopener">
-              <div class="pub-venue">2025 · US Patent App. 18/537,027</div>
-              <div class="pub-title">Methods and systems for a user-adaptive virtual keyboard</div>
-              <div class="pub-authors">W Li, C Yan, S Lu, S Kianzad</div>
-            </a>
-            <a class="pub-item" href="https://scholar.google.com/citations?user=VmXzPpIAAAAJ&hl=en" target="_blank" rel="noopener">
-              <div class="pub-venue">2024 · Patent</div>
-              <div class="pub-title">Methods and systems for pressure-assisted interaction with a touch sensitive input device</div>
-              <div class="pub-authors">S Kianzad, C Yan, J Henderson, W Li</div>
-            </a>
-            <a class="pub-item" href="https://patents.google.com/patent/US20240212674A1" target="_blank" rel="noopener">
-              <div class="pub-venue">2023 · US20240212674A1</div>
-              <div class="pub-title">System, method and device for multimodal text editing</div>
-              <div class="pub-authors">W Li, C Yan, S Kianzad, H Jay</div>
-            </a>
-          </div>
-          <a class="card-link" href="https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/" target="_blank" rel="noopener">Case study <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-      </div>
-
-      <!-- PRODUCT 2 -->
-      <div class="project-card featured">
-        <div class="card-visual">
-          <img
-            src="Gallery/PenWitgIpadLQ.jpg"
-            alt="MagicPen haptic robot with iPad"
-            class="project-hero-img"
-          >
-        </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag">Haptic Robotics</span>
-            <span class="tag">Embodied AI</span>
-            <span class="tag">LLM Agents</span>
-            <span class="tag">EdTech · HCI</span>
-          </div>
-          <h3 class="card-title">MagicPen — AI Haptic Robot for Lifelong Learning</h3>
-          <p class="card-desc">
-            Co-founded <strong style="color:var(--text)">SensciLab</strong> and led R&amp;D of MagicPen —
-            the <strong style="color:var(--text)">only device delivering force feedback on a tablet</strong>,
-            designed to transform learning from kindergarten through university.<br><br>
-            <strong style="color:var(--text)">Agentic pen + AI for knowledge work:</strong> write and annotate naturally, use gestures (lasso, swipe, pinch), ask questions by voice, and let the agent interpret intent, act in Excel or PowerPoint, and return results for you to confirm or refine.<br><br>
-            Engineered a multimodal system with <strong style="color:var(--text)">2.5D force feedback</strong>,
-            vibrotactile output, voice + gesture input, and emotive eyes — built on Apple Pencil / iPad.
-          </p>
-
-          <div class="pub-list">
-            <p class="pub-list-label">Publications &amp; products</p>
-
-            <a class="pub-item" href="https://dl.acm.org/doi/full/10.1145/3706599.3720173" target="_blank" rel="noopener">
-              <div class="pub-venue">CHI 2025 · Extended Abstracts · SenseiPen</div>
-              <div class="pub-title">Feel the Connection: Haptic Enhanced Interaction with an AI Agent</div>
-              <div class="pub-authors">Kianzad, Li, Seifi</div>
-              <div class="pub-abstract">Ask with voice. Point with pen. Get answers with haptics and visuals — an AI agent for knowledge work powered by GPT-4V.</div>
-            </a>
-
-            <a class="pub-item" href="https://dl.acm.org/doi/abs/10.1145/3672539.3686753" target="_blank" rel="noopener">
-              <div class="pub-venue">UIST 2024 · MagicDraw</div>
-              <div class="pub-title">MagicDraw: Haptic-Assisted One-Line Drawing with Shared Control</div>
-              <div class="pub-authors">Kianzad, Seifi</div>
-              <div class="pub-abstract">One-line drawing with haptic guidance and creative freedom. Navigation speed 37.89 mm/s; 86.25% of trials under 4 mm error; reward score significantly improved (p &lt; .05).</div>
-            </a>
-
-            <a class="pub-item" href="https://senscilab.com/brushi" target="_blank" rel="noopener">
-              <div class="pub-venue">SensciLab · Brushi</div>
-              <div class="pub-title">Brushi — Creative Learning Companion</div>
-              <div class="pub-authors">SensciLab</div>
-              <div class="pub-abstract">AI drawing companion that encourages creativity and self-expression — built for classrooms, homes, and everywhere kids learn through art.</div>
-            </a>
-
-            <a class="pub-item" href="https://dl.acm.org/doi/abs/10.1145/3313831.3376134" target="_blank">
-              <div class="pub-venue">CHI 2020</div>
-              <div class="pub-title">Phasking on Paper: Accessing a Continuum of Physically Assisted Sketching</div>
-              <div class="pub-authors">Kianzad et al.</div>
-              <div class="pub-abstract">Continuum of physically assisted sketching with haptic pen interaction.</div>
-            </a>
-
-            <a class="pub-item" href="https://ieeexplore.ieee.org/document/8357161" target="_blank">
-              <div class="pub-venue">2018 IEEE Haptics Symposium (HAPTICS)</div>
-              <div class="pub-title">Harold's Purple Crayon Rendered in Haptics: Large-Stroke, Handheld Ballpoint Force Feedback</div>
-              <div class="pub-authors">Kianzad, MacLean</div>
-              <div class="pub-abstract">Large-stroke, handheld ballpoint force feedback for expressive haptic drawing and storytelling.</div>
-            </a>
-
-            <a class="pub-item" href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0406179" target="_blank">
-              <div class="pub-venue">University of British Columbia</div>
-              <div class="pub-title">Magic Pen: A Versatile Digital Manipulative for Learning</div>
-              <div class="pub-authors">S. Kianzad</div>
-              <div class="pub-abstract">Ph.D. thesis — versatile digital manipulative for learning with haptic feedback and sketch-based interaction.</div>
-            </a>
-          </div>
-
-          <div class="card-meta" style="margin-top:1.5rem">
-            <div class="meta-row">
-              <span class="meta-label">Company</span>
-              <span class="meta-value">SensciLab — Founder</span>
+          <div class="index-row">
+            <span class="num">04</span>
+            <div>
+              <h3>M-Pencil Pro</h3>
+              <p>Voice and AI gestures, paper-like tactile textures, and pen interactions moved from research prototypes into commercial hardware.</p>
             </div>
-            <div class="meta-row">
-              <span class="meta-label">Recognition</span>
-              <span class="meta-value">UIST 2024 · CHI 2025 · NVIDIA Inception</span>
+            <span class="tags">Product ㆍ Pen ㆍ AI</span>
+          </div>
+          <div class="index-row">
+            <span class="num">05</span>
+            <div>
+              <h3>Laparoscopic Force Control &amp; Private Medical Learning</h3>
+              <p>Force-controlled laparoscopic instruments using shape-memory alloy actuation, and a platform for distributed learning on private medical imaging data.</p>
             </div>
-            <div class="meta-row">
-              <span class="meta-label">Platform</span>
-              <span class="meta-value">iPad · Apple Pencil · Custom Haptic Module</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-label">IP</span>
-              <span class="meta-value">US12386426B2 — Enhanced interaction with a computing agent through a haptic device</span>
-            </div>
-          </div>
-          <a class="card-link" href="https://senscilab.com/" target="_blank" rel="noopener">View at Senscilab <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-      </div>
-
-      <!-- PRODUCT 3 — Sensci Cricket (Our Haptic Technology) -->
-      <div class="project-card">
-        <div class="cricket-teaser">
-          <img src="Gallery/Design1.png" alt="Sensci Cricket — design" class="cricket-teaser__slide cricket-teaser__slide--1" loading="lazy">
-          <img src="Gallery/Design2.png" alt="Sensci Cricket — development" class="cricket-teaser__slide cricket-teaser__slide--2" loading="lazy">
-          <img src="Gallery/IMG_0701.JPG" alt="Sensci Cricket — prototype" class="cricket-teaser__slide cricket-teaser__slide--3" loading="lazy">
-          <img src="Gallery/DSC00535-3.jpg" alt="Sensci Cricket — product" class="cricket-teaser__slide cricket-teaser__slide--4" loading="lazy">
-        </div>
-        <div class="card-tags">
-          <span class="tag">Vibroacoustic Therapy</span>
-          <span class="tag">Wellness</span>
-          <span class="tag">SensciLab</span>
-        </div>
-        <h3 class="card-title">Our Haptic Technology</h3>
-        <p class="card-desc">
-          State-of-the-art haptic science for <strong style="color:var(--text)">vibroacoustic therapy</strong> that reconnects you with the <strong style="color:var(--text)">healing power of natural vibrations</strong>. From SensciLab, Cricket is engineered to create natural acoustic vibrations reminiscent of Tibetan singing bowls and gentle cricket symphonies — for relaxation, focus, and accessible wellness at home or in practice.
-        </p>
-        <div class="card-meta">
-          <div class="meta-row">
-            <span class="meta-label">Company</span>
-            <span class="meta-value">SensciLab — Founder</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Focus</span>
-            <span class="meta-value">VAT · Relaxation · Accessible wellness</span>
+            <span class="tags">Robotics ㆍ Machine Learning</span>
           </div>
         </div>
-        <a class="card-link" href="https://senscilab.com/" target="_blank" rel="noopener">View Senscilab — Cricket &amp; MagicPen <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-
-      <!-- PRODUCT 4 — CourtReady -->
-      <div class="project-card">
-        <div class="courtready-visuals">
-          <img src="court_ready.png" alt="CourtReady Academy — course grid" class="courtready-img">
-          <img src="court_ready1.png" alt="CourtReady Academy — Small Claims Court course" class="courtready-img">
-        </div>
-        <div class="card-tags">
-          <span class="tag">LLMs</span>
-          <span class="tag">Civic Tech</span>
-          <span class="tag">Legal Tech</span>
-        </div>
-        <h3 class="card-title">CourtReady: AI-Assisted Legal Guidance Platform</h3>
-        <p class="card-desc">
-          Co-founded <strong style="color:var(--text)">CourtReady.ca</strong>, a legal tech platform providing
-          free tools and accessible legal education for Canadians who cannot easily afford counsel.
-          Designed a hybrid RAG-based system that powers limitation-period calculators, flight disruption tools,
-          and small-claims workflows, with content surfaced through <strong style="color:var(--text)">CourtReady Academy</strong>.
-          Built chunking + embedding pipelines and improved retrieval accuracy using hybrid HyDE strategies so
-          non-lawyers can answer "what do I do next?" in plain language.
-        </p>
-        <div class="card-meta">
-          <div class="meta-row">
-            <span class="meta-label">Type</span>
-            <span class="meta-value">Co-Founder · CourtReady.ca</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Stack</span>
-            <span class="meta-value">RAG · Embeddings · HyDE</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Focus</span>
-            <span class="meta-value">Legal self-advocacy · Ontario courts · Flight rights</span>
-          </div>
-        </div>
-        <a class="card-link" href="https://courtready.ca" target="_blank" rel="noopener">Visit CourtReady.ca <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-
-      <!-- PRODUCT 5 — CaseCheck -->
-      <div class="project-card">
-        <div class="courtready-visuals">
-          <img src="Gallery/casecheck-map.png" alt="CaseCheck — AI hallucinations and fictitious citations across Canada" class="courtready-img">
-          <img src="Gallery/casecheck-findings.png" alt="CaseCheck — key findings on AI misuse in Canadian court decisions" class="courtready-img">
-        </div>
-        <div class="card-tags">
-          <span class="tag">Legal Tech</span>
-          <span class="tag">Civic Tech</span>
-          <span class="tag">CanLII</span>
-        </div>
-        <h3 class="card-title">CaseCheck — Legal Citation Verification</h3>
-        <p class="card-desc">
-          Co-built <strong style="color:var(--text)">CaseCheck</strong> for Canadian legal professionals — a browser-based tool that extracts citations from lists of authorities and legal submissions, then helps verify them against the <strong style="color:var(--text)">CanLII</strong> database to catch AI-hallucinated or fictitious case citations before they reach court.<br><br>
-          Private by design: documents are processed entirely in the browser with no server upload. Supports numbered lists, tables, Quebec <em>c.</em> style, <em>Re/In re</em>, and full factum PDFs.
-        </p>
-        <div class="card-meta">
-          <div class="meta-row">
-            <span class="meta-label">Company</span>
-            <span class="meta-value">CourtReady · Co-Founder</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Focus</span>
-            <span class="meta-value">Citation verification · Canadian case law · AI safety</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Privacy</span>
-            <span class="meta-value">Client-side processing · No document storage</span>
-          </div>
-        </div>
-        <a class="card-link" href="https://casecheck.courtready.ca/" target="_blank" rel="noopener">Try CaseCheck <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
+        <p class="blurb" style="margin-top:1.2rem"><a class="link" href="publications.html">All publications and patents</a></p>
+      </article>
 
     </div>
   </section>
 
-  <!-- ─── ABOUT ─────────────────────────────────── -->
-  <section id="about">
-    <div class="section-inner about-grid">
-      <div class="about-text">
-        <p class="section-eyebrow">About</p>
-        <h2 class="section-title" style="margin-bottom:1.75rem">Product, design, and research<br>across many fields.</h2>
-        <p>
-          Device Prototyping Designer and Human–AI Interaction Engineer with a Ph.D. in Computer Science specializing in embedded systems and multimodal interaction. Experienced in building physical AI systems that integrate sensors, real-time signal processing, and on-device machine learning. Led the design and deployment of large-scale input systems for consumer hardware, translating early concepts into production-ready solutions. Skilled in hardware–software integration and optimizing intelligent systems under real-world constraints.
-        </p>
-        <div class="skills-list">
-          <span class="skill-chip">Python</span>
-          <span class="skill-chip">PyTorch</span>
-          <span class="skill-chip">Gaussian Models</span>
-          <span class="skill-chip">State Machines</span>
-          <span class="skill-chip">RAG / LLMs</span>
-          <span class="skill-chip">Agentic AI</span>
-          <span class="skill-chip">Signal Processing</span>
-          <span class="skill-chip">HCI Research</span>
-          <span class="skill-chip">Force Feedback / Haptics</span>
-          <span class="skill-chip">Sensor Fusion</span>
-          <span class="skill-chip">Robotic Systems</span>
-          <span class="skill-chip">Multimodal Interaction</span>
-          <span class="skill-chip">Product Strategy</span>
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div>
+        <p class="kicker">A little about how I think</p>
+        <h2>I prototype before I theorize. I design for trust first, then build capability on top of it.</h2>
+        <div class="about-copy">
+          <p>I’m a Senior Research Engineer at <strong>Huawei HMI Lab</strong>, with a Ph.D. in Computer Science (HCI) from UBC. My work sits where human–machine interaction, applied machine learning, and product meet.</p>
+          <p>I led the virtual keyboard and trackpad on the <strong>MateBook Fold</strong> and helped bring <strong>M-Pencil Pro</strong> AI gestures from lab to product. I <strong>founded SensciLab</strong> and <strong>built MagicPen from scratch</strong>, and shipped <strong>Brushi</strong>. Recent work explores controllable generative image editing, physics-triggered generation, and explainable emotion on the device.</p>
+          <p>Across these projects, the question moved from how AI can do more to how people and intelligent systems can collaborate. Published at CHI and UIST, with a CHI Honorable Mention and 10+ patents.</p>
+        </div>
+        <div class="stats">
+          <div><b>2</b><span>Products shipped<br>M-Pencil Pro · MateBook Fold</span></div>
+          <div><b>10+</b><span>Patents granted, filed, and published</span></div>
+          <div><b>CHI ’20</b><span>Honorable Mention<br>Phasking on Paper</span></div>
+          <div><b>CHI · UIST</b><span>Peer-reviewed publications and demos</span></div>
         </div>
       </div>
+
       <div class="timeline">
-        <p class="section-eyebrow" style="margin-bottom:1rem">Experience</p>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div>
-            <p class="timeline-year">2021 – Present</p>
-            <p class="timeline-title">Senior Research Engineer</p>
-            <p class="timeline-sub">
-              Huawei Technologies · 2012 Labs<br>
-              Virtual keyboard &amp; trackpad · MateBook Fold
-            </p>
-          </div>
+        <p class="timeline-label">Experience</p>
+        <div class="t-item">
+          <div class="year">2021 – Present</div>
+          <div class="role">Senior Research Engineer</div>
+          <div class="where">Huawei HMI Lab · 2012 Labs<br>MateBook Fold · M-Pencil Pro · Generative interaction</div>
+        </div>
+        <div class="t-item">
+          <div class="year">2025 – Present</div>
+          <div class="role">Co-Founder, CourtReady</div>
+          <div class="where">Legal tools and CourtReady Academy</div>
+        </div>
+        <div class="t-item">
+          <div class="year">2023 – Present</div>
+          <div class="role">Founder, SensciLab</div>
+          <div class="where">Built MagicPen from scratch · Brushi · Cricket</div>
         </div>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div>
-            <p class="timeline-year">2025 – Present</p>
-            <p class="timeline-title">Co-Founder &amp; Builder — CourtReady.ca</p>
-            <p class="timeline-sub">
-              CourtReady legal tools &amp; CourtReady Academy · Civic tech for Canadians
-            </p>
-          </div>
+        <p class="timeline-label" style="margin-top:2.2rem">Education</p>
+        <div class="t-item">
+          <div class="year">2016 – 2021</div>
+          <div class="role">Ph.D., Computer Science</div>
+          <div class="where">University of British Columbia · Human–computer interaction</div>
         </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div>
-            <p class="timeline-year">2023 – Present</p>
-            <p class="timeline-title">Founder &amp; Research Lead — SensciLab</p>
-            <p class="timeline-sub">
-              MagicPen · Haptic AI Robot · UIST 2024 · CHI 2025 · US12386426B2
-            </p>
-          </div>
+        <div class="t-item">
+          <div class="year">2013 – 2015</div>
+          <div class="role">M.Sc., Electrical &amp; Computer Engineering</div>
+          <div class="where">University of British Columbia · Smart actuators</div>
         </div>
-
-        <p class="section-eyebrow" style="margin:2.25rem 0 1rem">Education</p>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div>
-            <p class="timeline-year">2016 – 2021</p>
-            <p class="timeline-title">Ph.D., Computer Science — UBC</p>
-            <p class="timeline-sub">
-              SPIN Lab · Sketch-based interaction · AI-guided feedback
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div>
-            <p class="timeline-year">2013 – 2015</p>
-            <p class="timeline-title">M.Sc., Electrical &amp; Computer Engineering — UBC</p>
-            <p class="timeline-sub">
-              Molecular Mechatronics Lab · Smart actuators &amp; variable-stiffness mechanisms
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div>
-            <p class="timeline-year">2007 – 2012</p>
-            <p class="timeline-title">B.Sc., Electrical Engineering (Control) — K.N. Toosi University</p>
-            <p class="timeline-sub">
-              ARAS Lab · Robotic end-effectors · Surgical automation
-            </p>
-          </div>
+        <div class="t-item">
+          <div class="year">2007 – 2012</div>
+          <div class="role">B.Sc., Electrical Engineering</div>
+          <div class="where">K. N. Toosi University of Technology · Control</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── FOOTER ────────────────────────────────── -->
-  <footer>
-    <p>&copy; 2025 Soheil Kianzad. Built with care.</p>
-    <div class="footer-icons">
-      <a href="https://github.com/skianzad" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/soheil-kianzad-phd-9aa51685/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+  <section class="contact" id="contact">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Thank you for being here ☻</span>
+        <span>Thank you for being here ☻</span>
+        <span>Thank you for being here ☻</span>
+        <span>Thank you for being here ☻</span>
+      </div>
     </div>
+    <p class="contact-line">Let’s make something worth remembering.</p>
+    <p class="invite">Have an ambitious idea, a research question, or an interaction that needs a fresh perspective? Let’s talk.</p>
+    <div class="contact-links">
+      <a href="mailto:soheil@senscilab.com">Email</a>
+      <a href="https://www.linkedin.com/in/soheil-kianzad-phd-9aa51685/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/skianzad" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=VmXzPpIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Soheil Kianzad</p>
+    <p>Human–machine interaction · Generative AI · Haptics</p>
   </footer>
 
+  <script>
+    function toggleNav() {
+      const nav = document.getElementById('main-nav');
+      const open = nav.classList.toggle('open');
+      const btn = nav.querySelector('.nav-toggle');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        const nav = document.getElementById('main-nav');
+        nav.classList.remove('open');
+        const btn = nav.querySelector('.nav-toggle');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Menu';
+      });
+    });
+
+    const buttons = document.querySelectorAll('.filters button');
+    const pieces = document.querySelectorAll('.piece');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        pieces.forEach(piece => {
+          const tags = (piece.dataset.tags || '').split(/\s+/);
+          piece.hidden = !(filter === 'all' || tags.includes(filter));
+        });
+      });
+    });
+
+    const navEl = document.getElementById('main-nav');
+    const aboutEl = document.getElementById('about');
+    const onScroll = () => {
+      navEl.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.7);
+      const aboutBox = aboutEl.getBoundingClientRect();
+      const navBottom = navEl.getBoundingClientRect().bottom;
+      navEl.classList.toggle('on-dark', aboutBox.top < navBottom && aboutBox.bottom > 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    document.querySelectorAll('.swap').forEach(el => {
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', el.querySelector('.swap-note')?.textContent || 'Show alternate image');
+      const toggle = () => {
+        const on = el.classList.toggle('is-swapped');
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      el.setAttribute('aria-pressed', 'false');
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
 </body>
 </html>
