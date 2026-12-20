@@ -353,6 +353,34 @@
     .pair .media--sq { aspect-ratio: 1 / 1; }
     .pair .media img { height: 100%; }
 
+    /* Phone demo stage: the screen recording beside its key stills. */
+    .stage {
+      --h: min(600px, 40vw);
+      --gap: .75rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--gap);
+      padding: clamp(1rem, 2.4vw, 1.5rem);
+      background: #111;
+    }
+    .stage-phone {
+      height: var(--h);
+      width: auto;
+      border-radius: 18px;
+      background: #000;
+    }
+    .stage .pair {
+      grid-template-columns: auto;
+      gap: var(--gap);
+    }
+    .stage .pair .media {
+      height: calc((var(--h) - var(--gap)) / 2);
+      width: auto;
+      border-radius: 6px;
+      background: #1c1c1c;
+    }
+
     .photo-rank {
       aspect-ratio: 4 / 3;
       background:
@@ -650,6 +678,7 @@
         background: linear-gradient(0deg, #111 8%, rgba(17,17,17,.35) 70%);
       }
       .gallery { grid-template-columns: 1fr; }
+      .stage { --h: min(600px, 80vw); --gap: .5rem; }
       .piece,
       .piece--wide,
       .piece--narrow,
@@ -734,8 +763,8 @@
 
       <article class="piece piece--wide reveal" data-tags="genai research">
         <div class="media media--land swap" tabindex="0">
-          <img src="Gallery/work/living-original.jpg" width="1000" height="562" alt="Living room before a generative edit" loading="lazy">
-          <img src="Gallery/work/living-edited.jpg" width="1000" height="562" alt="The same living room after rearranging the furniture with generative editing" loading="lazy">
+          <img src="Gallery/work/living-before.jpg" width="1600" height="900" alt="Living room before a generative edit" loading="lazy">
+          <img src="Gallery/work/living-after.jpg" width="1600" height="900" alt="The same living room after moving the sofa and armchairs with generative editing" loading="lazy">
           <span class="swap-note">Hover or tap to see the edit</span>
         </div>
         <div class="caption">
@@ -760,6 +789,10 @@
       </article>
 
       <article class="piece piece--narrow piece--offset reveal" data-tags="genai">
+        <div class="stage">
+          <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="470" height="1080" poster="Gallery/work/physics-poster.jpg" aria-label="Screen recording: tapping a ball, heart, flower, and other objects makes the two friends in the photo react">
+            <source src="Gallery/work/physics-demo.mp4" type="video/mp4">
+          </video>
         <div class="pair">
           <div class="media swap">
             <img src="Gallery/work/physics-friends.jpg" width="1122" height="1402" alt="Two friends standing on a path" loading="lazy">
@@ -768,6 +801,7 @@
           <div class="media">
             <img src="Gallery/work/physics-jump.jpg" width="864" height="1152" alt="Two people jumping in a park as a generated reaction" loading="lazy">
           </div>
+        </div>
         </div>
         <div class="caption">
           <h3>Physics-Triggered Generative Moments</h3>
@@ -805,8 +839,10 @@
       </article>
 
       <article class="piece piece--narrow piece--offset-sm reveal" data-tags="genai">
-        <div class="media media--portrait">
-          <img src="Gallery/work/sketch-whale.jpg" width="896" height="1193" alt="Sailing ship with a whale generated into the scene" loading="lazy">
+        <div class="media swap" tabindex="0">
+          <img src="Gallery/work/sketch-markup.jpg" width="1440" height="1080" alt="Photo of a side table with a hand-drawn circle around the lamp and an arrow showing where to move it" loading="lazy">
+          <img src="Gallery/work/sketch-result.jpg" width="1440" height="1080" alt="Generated result with the lamp moved to the right side of the table" loading="lazy">
+          <span class="swap-note">Hover or tap to see the result</span>
         </div>
         <div class="caption">
           <h3>Sketch-First Fast Preview</h3>
@@ -890,13 +926,22 @@
       </article>
 
       <article class="piece piece--narrow piece--offset reveal" data-tags="genai research">
+        <div class="stage">
+          <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="524" height="1080" poster="Gallery/work/gvl-vision-poster.jpg" aria-label="Screen recording of the GVL Vision iPhone app running depth and surface normals on the device">
+            <source src="Gallery/work/gvl-vision-demo.mp4" type="video/mp4">
+          </video>
         <div class="pair">
-          <div class="media media--sq">
-            <img src="Gallery/work/vision-normals.jpg" width="512" height="512" alt="Surface normals estimated on the device for an indoor scene" loading="lazy">
+          <div class="media media--sq swap" tabindex="0">
+            <img src="Gallery/work/vision-room.jpg" width="512" height="512" alt="Indoor living room photo" loading="lazy">
+            <img src="Gallery/work/vision-room-normals.jpg" width="512" height="512" alt="Surface normals estimated on the iPhone for the living room" loading="lazy">
+            <span class="swap-note">Normals</span>
           </div>
-          <div class="media media--sq">
-            <img src="Gallery/work/vision-segment.jpg" width="512" height="512" alt="Street scene segmentation produced on the device" loading="lazy">
+          <div class="media media--sq swap" tabindex="0">
+            <img src="Gallery/work/vision-street.jpg" width="512" height="512" alt="Street scene photo" loading="lazy">
+            <img src="Gallery/work/vision-street-segment.jpg" width="512" height="512" alt="Scene segmentation produced on the iPhone for the street" loading="lazy">
+            <span class="swap-note">Segment</span>
           </div>
+        </div>
         </div>
         <div class="caption">
           <h3>On-Device Generative Vision</h3>
