@@ -353,9 +353,9 @@
     .pair .media--sq { aspect-ratio: 1 / 1; }
     .pair .media img { height: 100%; }
 
-    /* Phone demo stage: the screen recording beside its key stills. */
+    /* Phone demo stage: the screen recording, centered. */
     .stage {
-      --h: min(600px, 40vw);
+      --h: min(680px, 46vw);
       --gap: .75rem;
       display: flex;
       justify-content: center;
@@ -370,19 +370,6 @@
       border-radius: 18px;
       background: #000;
     }
-    .stage .pair {
-      grid-template-columns: auto;
-      gap: var(--gap);
-    }
-    .stage .pair .media {
-      height: calc((var(--h) - var(--gap)) / 2);
-      width: auto;
-      border-radius: 6px;
-      background: #1c1c1c;
-    }
-    /* Landscape stills beside the phone need a shorter stage to fit. */
-    .stage--land { --h: min(430px, 28vw); }
-    .stage .media--land169 { aspect-ratio: 16 / 9; }
     /* Recordings captured on a light mockup background. */
     .stage--light { background: linear-gradient(#ded9cf, #cdc9be); }
     .stage--light .stage-phone { border-radius: 0; background: transparent; }
@@ -684,8 +671,7 @@
         background: linear-gradient(0deg, #111 8%, rgba(17,17,17,.35) 70%);
       }
       .gallery { grid-template-columns: 1fr; }
-      .stage { --h: min(600px, 80vw); --gap: .5rem; }
-      .stage--land { --h: 57vw; }
+      .stage { --h: min(640px, 115vw); --gap: .5rem; }
       .piece,
       .piece--wide,
       .piece--narrow,
@@ -769,20 +755,10 @@
     <div class="gallery">
 
       <article class="piece piece--wide reveal" data-tags="genai research">
-        <div class="stage stage--land stage--light">
+        <div class="stage stage--light">
           <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="522" height="1080" poster="Gallery/work/object-edit-poster.jpg" aria-label="Screen recording at 2x speed: selecting chairs and plants in a living room to recolor, move, and resize them, then adjusting face regions in a portrait">
             <source src="Gallery/work/object-edit-demo.mp4" type="video/mp4">
           </video>
-          <div class="pair">
-            <div class="media media--land169">
-              <img src="Gallery/work/living-before.jpg" width="1600" height="900" alt="Living room before a generative edit" loading="lazy">
-              <span class="swap-note">Before</span>
-            </div>
-            <div class="media media--land169">
-              <img src="Gallery/work/living-after.jpg" width="1600" height="900" alt="The same living room after moving the sofa and armchairs with generative editing" loading="lazy">
-              <span class="swap-note">After</span>
-            </div>
-          </div>
         </div>
         <div class="caption">
           <h3>Controllable Generative Image Editing</h3>
@@ -810,15 +786,6 @@
           <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="470" height="1080" poster="Gallery/work/physics-poster.jpg" aria-label="Screen recording: tapping a ball, heart, flower, and other objects makes the two friends in the photo react">
             <source src="Gallery/work/physics-demo.mp4" type="video/mp4">
           </video>
-        <div class="pair">
-          <div class="media swap">
-            <img src="Gallery/work/physics-friends.jpg" width="1122" height="1402" alt="Two friends standing on a path" loading="lazy">
-            <img src="Gallery/work/physics-catch.jpg" width="922" height="1152" alt="One friend reacting by catching an object" loading="lazy">
-          </div>
-          <div class="media">
-            <img src="Gallery/work/physics-jump.jpg" width="864" height="1152" alt="Two people jumping in a park as a generated reaction" loading="lazy">
-          </div>
-        </div>
         </div>
         <div class="caption">
           <h3>Physics-Triggered Generative Moments</h3>
@@ -930,20 +897,10 @@
       </article>
 
       <article class="piece piece--wide reveal" data-tags="genai">
-        <div class="stage stage--land stage--light">
+        <div class="stage stage--light">
           <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="532" height="1080" poster="Gallery/work/sky-edit-poster.jpg" aria-label="Screen recording of the sky editor: choosing a replacement sky and resizing the cloud layer with a slider">
             <source src="Gallery/work/sky-edit-demo.mp4" type="video/mp4">
           </video>
-          <div class="pair">
-            <div class="media media--land169 swap" tabindex="0">
-              <img src="Gallery/work/desert.jpg" width="1280" height="714" alt="Desert landscape under a pale sky" loading="lazy">
-              <img src="Gallery/work/desert-night.jpg" width="1280" height="714" alt="The same desert with a night sky swapped in" loading="lazy">
-              <span class="swap-note">Tap to change the sky</span>
-            </div>
-            <div class="media media--land169">
-              <img src="Gallery/work/desert-golden.jpg" width="1280" height="714" alt="The same desert with a golden sunset sky" loading="lazy">
-            </div>
-          </div>
         </div>
         <div class="caption">
           <h3>Scene Editing &amp; Structured Controls</h3>
@@ -957,18 +914,6 @@
           <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="524" height="1080" poster="Gallery/work/gvl-vision-poster.jpg" aria-label="Screen recording of the GVL Vision iPhone app running depth and surface normals on the device">
             <source src="Gallery/work/gvl-vision-demo.mp4" type="video/mp4">
           </video>
-        <div class="pair">
-          <div class="media media--sq swap" tabindex="0">
-            <img src="Gallery/work/vision-room.jpg" width="512" height="512" alt="Indoor living room photo" loading="lazy">
-            <img src="Gallery/work/vision-room-normals.jpg" width="512" height="512" alt="Surface normals estimated on the iPhone for the living room" loading="lazy">
-            <span class="swap-note">Normals</span>
-          </div>
-          <div class="media media--sq swap" tabindex="0">
-            <img src="Gallery/work/vision-street.jpg" width="512" height="512" alt="Street scene photo" loading="lazy">
-            <img src="Gallery/work/vision-street-segment.jpg" width="512" height="512" alt="Scene segmentation produced on the iPhone for the street" loading="lazy">
-            <span class="swap-note">Segment</span>
-          </div>
-        </div>
         </div>
         <div class="caption">
           <h3>On-Device Generative Vision</h3>
