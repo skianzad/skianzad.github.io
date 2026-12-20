@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Soheil Kianzad — research engineer designing AI interactions people can feel and use. Human–machine interaction, generative image editing, haptics, and on-device AI.">
-  <title>Soheil Kianzad | Research Engineer</title>
+  <meta name="description" content="Soheil Kianzad — staff research engineer designing AI interactions people can feel and use. Human–machine interaction, generative image editing, haptics, and on-device AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Soheil Kianzad | Staff Research Engineer">
+  <meta property="og:description" content="Designing AI interactions people can see, touch, and trust.">
+  <meta property="og:image" content="https://skianzad.github.io/Gallery/work/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Soheil Kianzad | Staff Research Engineer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,47 +272,54 @@
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: clamp(1rem, 2.4vw, 2.4rem);
-      row-gap: clamp(3.5rem, 8vw, 7rem);
+      row-gap: clamp(3.5rem, 7vw, 5.5rem);
       align-items: start;
     }
-    .piece { grid-column: span 5; }
-    .piece--wide { grid-column: span 7; }
-    .piece--narrow { grid-column: span 4; }
+    .piece,
+    .piece--wide,
+    .piece--narrow { grid-column: span 1; }
     .piece--full { grid-column: 1 / -1; }
-    .piece--offset { margin-top: clamp(2rem, 8vw, 7rem); }
-    .piece--offset-sm { margin-top: clamp(1rem, 4vw, 3.5rem); }
+    .piece--offset,
+    .piece--offset-sm { margin-top: 0; }
     .piece[hidden] { display: none; }
+
+    .gallery--masonry {
+      display: block;
+      position: relative;
+    }
+    .gallery--masonry > .piece {
+      position: absolute;
+      margin: 0;
+    }
 
     .media {
       position: relative;
+      display: block;
       overflow: hidden;
       background: var(--paper-2);
     }
+    /* Cards take each image's own shape (from its width/height attributes)
+       instead of letterboxing everything into a 4:3 box. */
     .media img,
     .media video {
       width: 100%;
-      height: 100%;
+      height: auto;
+      position: relative;
+      z-index: 1;
       object-fit: cover;
       transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity .7s ease, filter .7s ease;
     }
-    .media--land { aspect-ratio: 16 / 10; }
-    .media--wide { aspect-ratio: 16 / 9; }
-    .media--portrait { aspect-ratio: 4 / 5; }
-    .media--square { aspect-ratio: 1 / 1; }
-    .media--tall { aspect-ratio: 3 / 4; }
-    .media--app {
-      aspect-ratio: 4 / 3;
-      background: #bfeee4;
-    }
-    .media--app img { object-fit: contain; }
+    /* Very tall images are capped so one card can't dominate a column. */
+    .media--portrait img { max-height: min(78vh, 820px); object-position: center 35%; }
     .piece:hover .media > img:first-child,
     .piece:hover .media > video { transform: scale(1.045); }
 
     .swap img + img {
       position: absolute;
       inset: 0;
+      height: 100%;
       opacity: 0;
     }
     .swap:hover img + img,
@@ -329,15 +343,18 @@
     }
     .swap:hover .swap-note { opacity: 0; }
 
+    /* Paired images sit side by side at a shared shape. */
     .pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: .55rem;
+      gap: .75rem;
     }
     .pair .media { aspect-ratio: 4 / 5; }
+    .pair .media--sq { aspect-ratio: 1 / 1; }
+    .pair .media img { height: 100%; }
 
     .photo-rank {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
       background:
         radial-gradient(circle at 78% 18%, rgba(255,255,255,.55), transparent 38%),
         linear-gradient(160deg, #ddd4c6 0%, #cfc4b4 55%, #b9ad9c 100%);
@@ -632,10 +649,18 @@
       .hero-media::after {
         background: linear-gradient(0deg, #111 8%, rgba(17,17,17,.35) 70%);
       }
+      .gallery { grid-template-columns: 1fr; }
       .piece,
       .piece--wide,
       .piece--narrow,
       .piece--full { grid-column: 1 / -1; }
+      .gallery--masonry > .piece {
+        position: static;
+      }
+      .gallery--masonry {
+        display: grid;
+        position: static;
+      }
       .piece--offset,
       .piece--offset-sm { margin-top: 0; }
       .gallery { row-gap: 3.4rem; }
@@ -673,13 +698,13 @@
 
   <header class="hero" id="top">
     <div class="hero-media" aria-hidden="true">
-      <img src="Gallery/work/magicpen.jpg" alt="">
+      <img src="Gallery/work/hero-magicpen-1400.jpg" srcset="Gallery/work/hero-magicpen-1400.jpg 1400w, Gallery/work/hero-magicpen-2800.jpg 2800w" sizes="(max-width: 900px) 160vw, 90vw" width="2800" height="1854" alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-copy">
       <h1>Hi, I’m Soheil.<br><em>I build AI</em><br>interactions.</h1>
-      <p class="hero-lead">A research engineer turning emerging AI into interfaces people can see, touch, and trust.</p>
+      <p class="hero-lead">A staff research engineer turning emerging AI into interfaces people can see, touch, and trust.</p>
       <div class="hero-meta">
-        <span>Senior Research Engineer · Huawei HMI Lab</span>
+        <span>Staff Research Engineer · Huawei HMI Lab</span>
         <span>PhD, Computer Science (HCI) · UBC</span>
         <span>Founder · SensciLab</span>
       </div>
@@ -709,8 +734,8 @@
 
       <article class="piece piece--wide reveal" data-tags="genai research">
         <div class="media media--land swap" tabindex="0">
-          <img src="Gallery/work/living-original.jpg" alt="Living room before a generative edit" loading="lazy">
-          <img src="Gallery/work/living-edited.jpg" alt="The same living room after rearranging the furniture with generative editing" loading="lazy">
+          <img src="Gallery/work/living-original.jpg" width="1000" height="562" alt="Living room before a generative edit" loading="lazy">
+          <img src="Gallery/work/living-edited.jpg" width="1000" height="562" alt="The same living room after rearranging the furniture with generative editing" loading="lazy">
           <span class="swap-note">Hover or tap to see the edit</span>
         </div>
         <div class="caption">
@@ -737,11 +762,11 @@
       <article class="piece piece--narrow piece--offset reveal" data-tags="genai">
         <div class="pair">
           <div class="media swap">
-            <img src="Gallery/work/physics-friends.jpg" alt="Two friends standing on a path" loading="lazy">
-            <img src="Gallery/work/physics-catch.jpg" alt="One friend reacting by catching an object" loading="lazy">
+            <img src="Gallery/work/physics-friends.jpg" width="1122" height="1402" alt="Two friends standing on a path" loading="lazy">
+            <img src="Gallery/work/physics-catch.jpg" width="922" height="1152" alt="One friend reacting by catching an object" loading="lazy">
           </div>
           <div class="media">
-            <img src="Gallery/work/physics-jump.jpg" alt="Two people jumping in a park as a generated reaction" loading="lazy">
+            <img src="Gallery/work/physics-jump.jpg" width="864" height="1152" alt="Two people jumping in a park as a generated reaction" loading="lazy">
           </div>
         </div>
         <div class="caption">
@@ -760,7 +785,7 @@
 
       <article class="piece piece--wide reveal" data-tags="product haptics">
         <div class="media media--wide">
-          <video autoplay loop muted playsinline preload="metadata" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
+          <video autoplay loop muted playsinline preload="metadata" width="1944" height="1050" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
             <source src="Gallery/huawei-matebook-fold-ultimate-design-virtual-keyboard.mp4" type="video/mp4">
           </video>
         </div>
@@ -781,7 +806,7 @@
 
       <article class="piece piece--narrow piece--offset-sm reveal" data-tags="genai">
         <div class="media media--portrait">
-          <img src="Gallery/work/sketch-whale.jpg" alt="Sailing ship with a whale generated into the scene" loading="lazy">
+          <img src="Gallery/work/sketch-whale.jpg" width="896" height="1193" alt="Sailing ship with a whale generated into the scene" loading="lazy">
         </div>
         <div class="caption">
           <h3>Sketch-First Fast Preview</h3>
@@ -792,7 +817,7 @@
 
       <article class="piece piece--narrow reveal" data-tags="haptics product research">
         <div class="media media--portrait">
-          <img src="Gallery/work/uist.jpg" alt="MagicPen demonstration at UIST with haptic drawing on a tablet" loading="lazy">
+          <img src="Gallery/work/uist.jpg" width="1800" height="1674" alt="MagicPen demonstration at UIST with haptic drawing on a tablet" loading="lazy">
         </div>
         <div class="caption">
           <h3>MagicPen</h3>
@@ -816,7 +841,7 @@
 
       <article class="piece piece--wide piece--offset-sm reveal" data-tags="genai research">
         <div class="media media--land">
-          <img src="Gallery/work/emotion.jpg" alt="Calm portrait with flowing lines suggesting sensed emotion" loading="lazy">
+          <img src="Gallery/work/emotion.jpg" width="1536" height="1024" alt="Calm portrait with flowing lines suggesting sensed emotion" loading="lazy">
         </div>
         <div class="caption">
           <h3>Explainable Emotional Modeling</h3>
@@ -834,7 +859,7 @@
 
       <article class="piece piece--narrow reveal" data-tags="product">
         <div class="media media--app">
-          <img src="Gallery/work/brushi-2.jpg" alt="Brushi coloring app where the AI companion responds to a child's drawing" loading="lazy">
+          <img src="Gallery/work/brushi-2.jpg" width="1280" height="960" alt="Brushi coloring app where the AI companion responds to a child's drawing" loading="lazy">
         </div>
         <div class="caption">
           <h3>Brushi — Kids Coloring &amp; Learning Games</h3>
@@ -853,8 +878,8 @@
 
       <article class="piece piece--wide reveal" data-tags="genai">
         <div class="media media--wide swap" tabindex="0">
-          <img src="Gallery/work/desert.jpg" alt="Desert landscape under a pale sky" loading="lazy">
-          <img src="Gallery/work/desert-night.jpg" alt="Night sky used as a replacement sky" loading="lazy">
+          <img src="Gallery/work/desert.jpg" width="1280" height="714" alt="Desert landscape under a pale sky" loading="lazy">
+          <img src="Gallery/work/desert-night.jpg" width="1280" height="714" alt="Night sky used as a replacement sky" loading="lazy">
           <span class="swap-note">Hover or tap to change the sky</span>
         </div>
         <div class="caption">
@@ -866,11 +891,11 @@
 
       <article class="piece piece--narrow piece--offset reveal" data-tags="genai research">
         <div class="pair">
-          <div class="media" style="aspect-ratio: 1 / 1;">
-            <img src="Gallery/work/vision-normals.jpg" alt="Surface normals estimated on the device for an indoor scene" loading="lazy">
+          <div class="media media--sq">
+            <img src="Gallery/work/vision-normals.jpg" width="512" height="512" alt="Surface normals estimated on the device for an indoor scene" loading="lazy">
           </div>
-          <div class="media" style="aspect-ratio: 1 / 1;">
-            <img src="Gallery/work/vision-segment.jpg" alt="Street scene segmentation produced on the device" loading="lazy">
+          <div class="media media--sq">
+            <img src="Gallery/work/vision-segment.jpg" width="512" height="512" alt="Street scene segmentation produced on the device" loading="lazy">
           </div>
         </div>
         <div class="caption">
@@ -881,18 +906,18 @@
       </article>
 
       <article class="piece piece--wide reveal" data-tags="haptics product">
-        <div class="media media--land">
-          <img src="Gallery/work/cricket.jpg" alt="Cricket haptic wellness device" loading="lazy">
-        </div>
+        <a class="media media--land" href="https://senscilab.com/cricket/" target="_blank" rel="noopener" aria-label="Cricket at SensciLab">
+          <img src="Gallery/work/cricket.jpg" width="1800" height="1451" alt="Cricket haptic wellness device" loading="lazy">
+        </a>
         <div class="caption">
-          <h3>Cricket</h3>
+          <h3><a href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket</a></h3>
           <span class="tags">Haptics ㆍ Wellness ㆍ SensciLab</span>
         </div>
         <p class="blurb">A SensciLab haptic device for vibroacoustic therapy, shaped to produce gentle acoustic vibration for relaxation and focus.</p>
         <details class="more">
           <summary>Read more</summary>
           <div class="more-body">
-            <p><a class="link" href="https://senscilab.com/" target="_blank" rel="noopener">SensciLab — Cricket and MagicPen</a></p>
+            <p><a class="link" href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket at SensciLab</a></p>
           </div>
         </details>
       </article>
@@ -915,8 +940,8 @@
       </article>
 
       <article class="piece piece--narrow piece--offset-sm reveal" data-tags="product">
-        <div class="media media--land">
-          <img src="Gallery/work/courtready.jpg" alt="CourtReady Academy course page" loading="lazy">
+        <div class="media media--land media--fit">
+          <img src="Gallery/work/courtready.jpg" width="1536" height="1450" alt="CourtReady Academy course page" loading="lazy">
         </div>
         <div class="caption">
           <h3>CourtReady</h3>
@@ -932,8 +957,8 @@
       </article>
 
       <article class="piece piece--wide reveal" data-tags="genai product">
-        <div class="media media--wide">
-          <img src="Gallery/work/xiaoyi.jpg" alt="Xiaoyi Work assistant interface for documents, presentations, and analysis" loading="lazy">
+        <div class="media media--wide media--fit">
+          <img src="Gallery/work/xiaoyi.jpg" width="1000" height="609" alt="Xiaoyi Work assistant interface for documents, presentations, and analysis" loading="lazy">
         </div>
         <div class="caption">
           <h3>Xiaoyi Work Skills</h3>
@@ -943,14 +968,14 @@
       </article>
 
       <article class="piece piece--narrow reveal" data-tags="product">
-        <div class="media media--land">
-          <img src="Gallery/casecheck-findings.png" alt="CaseCheck findings on fictitious citations and AI misuse in Canadian court decisions" loading="lazy">
+        <div class="media media--land media--fit">
+          <img src="Gallery/casecheck-findings.png" width="1024" height="504" alt="CaseCheck findings on fictitious citations and AI misuse in Canadian court decisions" loading="lazy">
         </div>
         <div class="caption">
           <h3>CaseCheck</h3>
           <span class="tags">Legal Tech ㆍ AI Safety</span>
         </div>
-        <p class="blurb">A browser tool that checks citations in legal submissions against CanLII, helping catch fictitious or AI-hallucinated cases. Documents stay in the browser.</p>
+        <p class="blurb">A browser tool that checks citations in legal submissions against CanLII, helping catch fictitious or AI-hallucinated cases. Documents stay in the browser. Customers include the Immigration and Refugee Board of Canada.</p>
         <details class="more">
           <summary>Read more</summary>
           <div class="more-body">
@@ -1015,7 +1040,7 @@
         <p class="kicker">A little about how I think</p>
         <h2>I prototype before I theorize. I design for trust first, then build capability on top of it.</h2>
         <div class="about-copy">
-          <p>I’m a Senior Research Engineer at <strong>Huawei HMI Lab</strong>, with a Ph.D. in Computer Science (HCI) from UBC. My work sits where human–machine interaction, applied machine learning, and product meet.</p>
+          <p>I’m a Staff Research Engineer at <strong>Huawei HMI Lab</strong>, with a Ph.D. in Computer Science (HCI) from UBC. My work sits where human–machine interaction, applied machine learning, and product meet.</p>
           <p>I led the virtual keyboard and trackpad on the <strong>MateBook Fold</strong> and helped bring <strong>M-Pencil Pro</strong> AI gestures from lab to product. I <strong>founded SensciLab</strong> and <strong>built MagicPen from scratch</strong>, and shipped <strong>Brushi</strong>. Recent work explores controllable generative image editing, physics-triggered generation, and explainable emotion on the device.</p>
           <p>Across these projects, the question moved from how AI can do more to how people and intelligent systems can collaborate. Published at CHI and UIST, with a CHI Honorable Mention and 10+ patents.</p>
         </div>
@@ -1031,7 +1056,7 @@
         <p class="timeline-label">Experience</p>
         <div class="t-item">
           <div class="year">2021 – Present</div>
-          <div class="role">Senior Research Engineer</div>
+          <div class="role">Staff Research Engineer</div>
           <div class="where">Huawei HMI Lab · 2012 Labs<br>MateBook Fold · M-Pencil Pro · Generative interaction</div>
         </div>
         <div class="t-item">
@@ -1117,8 +1142,65 @@
           const tags = (piece.dataset.tags || '').split(/\s+/);
           piece.hidden = !(filter === 'all' || tags.includes(filter));
         });
+        layoutGallery();
       });
     });
+
+    const gallery = document.querySelector('.gallery');
+    const galleryPieces = gallery ? [...gallery.querySelectorAll(':scope > .piece')] : [];
+
+    function layoutGallery() {
+      if (!gallery) return;
+      const desktop = window.matchMedia('(min-width: 901px)').matches;
+      if (!desktop) {
+        gallery.classList.remove('gallery--masonry');
+        gallery.style.height = '';
+        galleryPieces.forEach(piece => {
+          piece.style.width = '';
+          piece.style.left = '';
+          piece.style.top = '';
+        });
+        return;
+      }
+
+      gallery.classList.add('gallery--masonry');
+      const gapX = parseFloat(getComputedStyle(gallery).columnGap) || 24;
+      const gapY = parseFloat(getComputedStyle(gallery).rowGap) || 56;
+      const width = gallery.clientWidth;
+      const colWidth = (width - gapX) / 2;
+      const heights = [0, 0];
+
+      galleryPieces.forEach(piece => {
+        if (piece.hidden) return;
+        if (piece.classList.contains('piece--full')) {
+          const top = Math.max(heights[0], heights[1]);
+          piece.style.width = width + 'px';
+          piece.style.left = '0px';
+          piece.style.top = top + 'px';
+          const next = top + piece.offsetHeight + gapY;
+          heights[0] = next;
+          heights[1] = next;
+          return;
+        }
+        const col = heights[1] < heights[0] ? 1 : 0;
+        piece.style.width = colWidth + 'px';
+        piece.style.left = (col * (colWidth + gapX)) + 'px';
+        piece.style.top = heights[col] + 'px';
+        heights[col] += piece.offsetHeight + gapY;
+      });
+
+      gallery.style.height = Math.max(0, Math.max(heights[0], heights[1]) - gapY) + 'px';
+    }
+
+    layoutGallery();
+    window.addEventListener('resize', layoutGallery);
+    window.addEventListener('load', layoutGallery);
+    document.fonts?.ready.then(layoutGallery);
+    gallery?.addEventListener('toggle', layoutGallery, true);
+    if (gallery && 'ResizeObserver' in window) {
+      const observer = new ResizeObserver(() => layoutGallery());
+      galleryPieces.forEach(piece => observer.observe(piece));
+    }
 
     const navEl = document.getElementById('main-nav');
     const aboutEl = document.getElementById('about');

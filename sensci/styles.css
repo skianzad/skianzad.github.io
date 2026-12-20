@@ -152,7 +152,7 @@ header nav a:hover { color: var(--color-text-muted); }
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(160deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.1) 50%), url('../Gallery/Bkg.png') center/cover no-repeat;
+  background: linear-gradient(160deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.1) 50%), url('../Gallery/web/sensci-banner.jpg') center/cover no-repeat;
   padding: 80px 24px 100px;
   margin-bottom: 0;
 }
