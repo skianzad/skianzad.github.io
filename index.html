@@ -380,6 +380,12 @@
       border-radius: 6px;
       background: #1c1c1c;
     }
+    /* Landscape stills beside the phone need a shorter stage to fit. */
+    .stage--land { --h: min(430px, 28vw); }
+    .stage .media--land169 { aspect-ratio: 16 / 9; }
+    /* Recordings captured on a light mockup background. */
+    .stage--light { background: linear-gradient(#ded9cf, #cdc9be); }
+    .stage--light .stage-phone { border-radius: 0; background: transparent; }
 
     .photo-rank {
       aspect-ratio: 4 / 3;
@@ -679,6 +685,7 @@
       }
       .gallery { grid-template-columns: 1fr; }
       .stage { --h: min(600px, 80vw); --gap: .5rem; }
+      .stage--land { --h: 57vw; }
       .piece,
       .piece--wide,
       .piece--narrow,
@@ -762,10 +769,20 @@
     <div class="gallery">
 
       <article class="piece piece--wide reveal" data-tags="genai research">
-        <div class="media media--land swap" tabindex="0">
-          <img src="Gallery/work/living-before.jpg" width="1600" height="900" alt="Living room before a generative edit" loading="lazy">
-          <img src="Gallery/work/living-after.jpg" width="1600" height="900" alt="The same living room after moving the sofa and armchairs with generative editing" loading="lazy">
-          <span class="swap-note">Hover or tap to see the edit</span>
+        <div class="stage stage--land stage--light">
+          <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="522" height="1080" poster="Gallery/work/object-edit-poster.jpg" aria-label="Screen recording at 2x speed: selecting chairs and plants in a living room to recolor, move, and resize them, then adjusting face regions in a portrait">
+            <source src="Gallery/work/object-edit-demo.mp4" type="video/mp4">
+          </video>
+          <div class="pair">
+            <div class="media media--land169">
+              <img src="Gallery/work/living-before.jpg" width="1600" height="900" alt="Living room before a generative edit" loading="lazy">
+              <span class="swap-note">Before</span>
+            </div>
+            <div class="media media--land169">
+              <img src="Gallery/work/living-after.jpg" width="1600" height="900" alt="The same living room after moving the sofa and armchairs with generative editing" loading="lazy">
+              <span class="swap-note">After</span>
+            </div>
+          </div>
         </div>
         <div class="caption">
           <h3>Controllable Generative Image Editing</h3>
@@ -913,10 +930,20 @@
       </article>
 
       <article class="piece piece--wide reveal" data-tags="genai">
-        <div class="media media--wide swap" tabindex="0">
-          <img src="Gallery/work/desert.jpg" width="1280" height="714" alt="Desert landscape under a pale sky" loading="lazy">
-          <img src="Gallery/work/desert-night.jpg" width="1280" height="714" alt="Night sky used as a replacement sky" loading="lazy">
-          <span class="swap-note">Hover or tap to change the sky</span>
+        <div class="stage stage--land stage--light">
+          <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="532" height="1080" poster="Gallery/work/sky-edit-poster.jpg" aria-label="Screen recording of the sky editor: choosing a replacement sky and resizing the cloud layer with a slider">
+            <source src="Gallery/work/sky-edit-demo.mp4" type="video/mp4">
+          </video>
+          <div class="pair">
+            <div class="media media--land169 swap" tabindex="0">
+              <img src="Gallery/work/desert.jpg" width="1280" height="714" alt="Desert landscape under a pale sky" loading="lazy">
+              <img src="Gallery/work/desert-night.jpg" width="1280" height="714" alt="The same desert with a night sky swapped in" loading="lazy">
+              <span class="swap-note">Tap to change the sky</span>
+            </div>
+            <div class="media media--land169">
+              <img src="Gallery/work/desert-golden.jpg" width="1280" height="714" alt="The same desert with a golden sunset sky" loading="lazy">
+            </div>
+          </div>
         </div>
         <div class="caption">
           <h3>Scene Editing &amp; Structured Controls</h3>
