@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Soheil Kianzad — staff research engineer designing AI interactions people can feel and use. Human–machine interaction, generative image editing, haptics, and on-device AI.">
+  <meta name="description" content="Soheil Kianzad — research engineer, product builder, and founder who turns emerging AI into products people use. MateBook Fold, generative image editing, CourtReady, MagicPen, and GlassBox.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Soheil Kianzad | Staff Research Engineer">
-  <meta property="og:description" content="Designing AI interactions people can see, touch, and trust.">
+  <meta property="og:description" content="I turn emerging AI into products people actually use.">
   <meta property="og:image" content="https://skianzad.github.io/Gallery/work/og-banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,6 +28,7 @@
       --muted: #5f5a53;
       --line: rgba(17, 17, 17, 0.16);
       --serif: "Instrument Serif", "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     }
 
@@ -158,8 +159,8 @@
     .hero h1 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(3.4rem, 8.4vw, 8.2rem);
-      line-height: 0.9;
+      font-size: clamp(3rem, 6.6vw, 6.6rem);
+      line-height: 0.92;
       letter-spacing: -0.035em;
       text-transform: uppercase;
     }
@@ -199,7 +200,7 @@
 
     /* Intro */
     .statement {
-      padding: clamp(5rem, 12vh, 9rem) clamp(1.1rem, 6vw, 6rem);
+      padding: clamp(3rem, 7vh, 5rem) clamp(1.1rem, 6vw, 6rem) clamp(2rem, 5vh, 3.5rem);
       text-align: center;
     }
     .kicker {
@@ -211,11 +212,11 @@
     }
     .statement p {
       font-family: var(--serif);
-      font-size: clamp(2rem, 4.6vw, 4.5rem);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.7rem, 3.4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
-      max-width: 18ch;
+      max-width: 24ch;
       margin: 0 auto;
     }
     .statement .sub {
@@ -684,6 +685,74 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       .media img, .media video { transition: none; }
     }
+
+    /* Readable body text */
+    .blurb, details.more, .about-copy p, .case dd, .media-note, .section-note {
+      font-family: var(--sans);
+    }
+    .blurb { font-size: .95rem; }
+    details.more { font-size: .92rem; }
+
+    /* Section labels */
+    .section-label { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .section-label .kicker { margin-bottom: 0; color: var(--ink); }
+    .section-note { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
+
+    /* Flagship case studies */
+    .flagship {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 3vw, 3rem);
+      align-items: start;
+    }
+    .flagship.is-flipped { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+    .flagship.is-flipped .flagship-media { order: 2; }
+    .flagship-body .kicker { margin-bottom: .8rem; }
+    .flagship-body h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.2vw, 3.2rem);
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+    .flagship-body .tags { margin-top: .6rem; font-size: .78rem; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+      gap: 1rem 1.4rem;
+      margin: 1.6rem 0 .4rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metrics b {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .metrics span { display: block; margin-top: .35rem; font-size: .74rem; line-height: 1.4; color: var(--muted); }
+    .case { margin-top: 1.2rem; }
+    .case dt {
+      margin-top: 1rem;
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .case dd { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .flagship .blurb { margin-top: 1.2rem; }
+    .media-note { margin-top: .6rem; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+    .duo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; align-items: start; }
+    .duo-col { display: grid; gap: .75rem; }
+
+    @media (max-width: 900px) {
+      .flagship, .flagship.is-flipped { grid-template-columns: 1fr; }
+      .flagship.is-flipped .flagship-media { order: 0; }
+      .duo-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -705,11 +774,12 @@
       <img src="Gallery/work/hero-magicpen-1400.jpg" srcset="Gallery/work/hero-magicpen-1400.jpg 1400w, Gallery/work/hero-magicpen-2800.jpg 2800w" sizes="(max-width: 900px) 160vw, 90vw" width="2800" height="1854" alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-copy">
-      <h1>Hi, I’m Soheil.<br><em>I build AI</em><br>interactions.</h1>
-      <p class="hero-lead">A staff research engineer turning emerging AI into interfaces people can see, touch, and trust.</p>
+      <h1>I turn emerging AI into <em>products people</em> actually use.</h1>
+      <p class="hero-lead">Research engineer, product builder, and founder working where AI, human interaction, and consumer technology meet.</p>
       <div class="hero-meta">
-        <span>Staff Research Engineer · Huawei HMI Lab</span>
-        <span>PhD, Computer Science (HCI) · UBC</span>
+        <span>PhD · UBC</span>
+        <span>MBA Candidate · ASU</span>
+        <span>Staff Research Engineer · Huawei</span>
         <span>Founder · SensciLab</span>
       </div>
     </div>
@@ -717,9 +787,8 @@
   </header>
 
   <section class="statement" aria-label="Introduction">
-    <p class="kicker">Human–machine interaction ㆍ Generative AI ㆍ Haptics</p>
-    <p>I connect research, interaction, and engineering to make intelligent systems feel human.</p>
-    <p class="sub">From foldable computers and haptic pens to generative photo editing and on-device vision, I prototype end to end, ship what works, and study how people collaborate with intelligent systems.</p>
+    <p class="kicker">From emerging technology to shipped product</p>
+    <p>I find the commercial potential, design the experience, lead development, and ship.</p>
   </section>
 
   <section class="work" id="work">
@@ -736,28 +805,38 @@
 
     <div class="gallery">
 
-      <article class="piece piece--wide reveal" data-tags="product haptics">
-        <div class="media media--wide">
-          <video loop muted playsinline preload="none" data-autoplay width="1944" height="1050" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
+      <div class="piece piece--full section-label" data-tags="genai product haptics research">
+        <p class="kicker">Flagship work</p>
+      </div>
+
+      <article class="piece piece--full flagship reveal" data-tags="product haptics">
+        <div class="flagship-media">
+          <div class="media">
+            <video loop muted playsinline preload="none" data-autoplay width="1944" height="1050" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
             <source src="Gallery/huawei-matebook-fold-ultimate-design-virtual-keyboard.mp4" type="video/mp4">
           </video>
-        </div>
-        <div class="caption">
-          <h3>Virtual Keyboard &amp; Trackpad, MateBook Fold</h3>
-          <span class="tags">Product ㆍ HCI ㆍ Haptics ㆍ Applied ML</span>
-        </div>
-        <p class="blurb">Led research, design, and validation of Huawei’s production virtual keyboard and trackpad for the 18-inch MateBook Fold. User satisfaction moved from −55% NSS in early beta to 49.3% at launch.</p>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>The hard problems were accidental touch, missing tactile feedback, slow typing, reach, and fatigue. The system combines resting-hand and palm rejection, haptic confirmation for key presses and boundaries, and an adaptive Gaussian model that learns each person’s typing pattern.</p>
-            <p>Under the hood: touch-offset models, language models for blind typing, multimodal state machines for pointing, and the first HarmonyOS virtual trackpad experience. Typing efficiency improved by 15%, with 5+ related patents.</p>
-            <p><a class="link" href="https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/" target="_blank" rel="noopener">MateBook Fold Ultimate Design</a></p>
           </div>
-        </details>
+        </div>
+        <div class="flagship-body">
+          <p class="kicker">Flagship · Huawei · Shipped</p>
+          <h3>Virtual Keyboard &amp; Trackpad, MateBook Fold</h3>
+          <p class="tags">Product ㆍ HCI ㆍ Haptics ㆍ Applied ML</p>
+          <div class="metrics">
+            <div><b>49.3%</b><span>NSS at launch, up from −55% in early beta</span></div>
+            <div><b>+15%</b><span>Typing efficiency</span></div>
+            <div><b>5+</b><span>Related patents</span></div>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt><dd>A full keyboard on a glass screen: accidental touches, no tactile feedback, slow typing, reach, and fatigue.</dd>
+            <dt>My role</dt><dd>Led research, design, and validation of the production virtual keyboard and trackpad for the 18-inch MateBook Fold.</dd>
+            <dt>Delivered</dt><dd>Resting-hand and palm rejection, haptic confirmation for key presses and boundaries, an adaptive model that learns each person’s typing pattern, and the first HarmonyOS virtual trackpad.</dd>
+          </dl>
+          <p class="blurb"><a class="link" href="https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/" target="_blank" rel="noopener">MateBook Fold Ultimate Design</a></p>
+        </div>
       </article>
 
-      <article class="piece piece--wide reveal" data-tags="genai research">
+      <article class="piece piece--full flagship is-flipped reveal" data-tags="genai research">
+        <div class="flagship-media">
         <div class="stage stage--light stage--duo">
           <video class="stage-phone" loop muted playsinline preload="none" data-autoplay width="522" height="1080" poster="Gallery/work/object-edit-poster.jpg" aria-label="Screen recording at 2x speed: selecting chairs and plants in a living room to recolor, move, and resize them, then adjusting face regions in a portrait">
             <source src="Gallery/work/object-edit-demo.mp4" type="video/mp4">
@@ -766,12 +845,18 @@
             <source src="Gallery/work/sky-edit-demo.mp4" type="video/mp4">
           </video>
         </div>
-        <div class="caption">
-          <h3>Controllable Generative Image Editing</h3>
-          <span class="tags">Generative AI ㆍ Photo Editing ㆍ Mobile</span>
+          <p class="media-note">Recorded in the Chinese interface. Left: tap an object to recolor, move, or resize it. Right: choose a sky, then scale the clouds.</p>
         </div>
-        <p class="blurb">Most editors flatten a prompt into a new picture. This work keeps the structure behind each edit, so a result stays controllable, reversible, and reusable. Local scene controls let people change a sky, adjust a crowd, recolor clothing, or rearrange a room with per-object choices instead of rewriting a prompt for every small change.</p>
-        <details class="more">
+        <div class="flagship-body">
+          <p class="kicker">Flagship · Generative AI</p>
+          <h3>Controllable Generative Image Editing</h3>
+          <p class="tags">Generative AI ㆍ Photo Editing ㆍ Mobile</p>
+          <dl class="case">
+            <dt>Problem</dt><dd>Prompt-based editors flatten every request into a new picture, so small changes are hard to make, undo, or reuse.</dd>
+            <dt>Approach</dt><dd>A control layer outside any single image model keeps the structure behind each edit, so results stay controllable, reversible, and reusable.</dd>
+            <dt>Delivered</dt><dd>A web editor and an iPhone app: tap an object to recolor, move, or resize it; change a sky, adjust a crowd, or rearrange a room with per-object choices instead of rewriting a prompt.</dd>
+          </dl>
+          <details class="more">
           <summary>Read more</summary>
           <div class="more-body">
             <p>Five connected approaches form a control layer that sits outside any single image model:</p>
@@ -785,9 +870,138 @@
             <p>Prototyped as a web editor and an iPhone app, including phone flows for object layers, sky replacement, and room edits.</p>
           </div>
         </details>
+        </div>
       </article>
 
-      <article class="piece piece--narrow piece--offset reveal" data-tags="genai">
+      <article class="piece piece--full flagship reveal" data-tags="product genai">
+        <div class="flagship-media">
+          <div class="duo-grid">
+            <div class="media">
+              <img src="Gallery/work/courtready.jpg" width="1536" height="1450" alt="CourtReady Academy course page" loading="lazy">
+            </div>
+            <div class="duo-col">
+              <div class="media">
+                <img src="Gallery/casecheck-findings.png" width="1024" height="504" alt="CaseCheck findings on fictitious citations and AI misuse in Canadian court decisions" loading="lazy">
+              </div>
+              <div class="media">
+                <img src="Gallery/casecheck-map.png" width="1024" height="492" alt="CaseCheck map of court decisions involving fictitious citations across Canada" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flagship-body">
+          <p class="kicker">Flagship · Co-founder · Legal tech</p>
+          <h3>CourtReady &amp; CaseCheck</h3>
+          <p class="tags">Civic Tech ㆍ Legal AI ㆍ Entrepreneurship</p>
+          <div class="metrics">
+            <div><b>12,000+</b><span>Canadians reached</span></div>
+            <div><b>34+</b><span>Law firm relationships</span></div>
+            <div><b>IRB</b><span>Immigration and Refugee Board of Canada uses CaseCheck</span></div>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt><dd>People who go to court on their own lack affordable guidance, and courts are receiving submissions that cite cases that do not exist.</dd>
+            <dt>My role</dt><dd>Co-founded CourtReady.ca and built its legal tools and CaseCheck.</dd>
+            <dt>Delivered</dt><dd>Free tools and CourtReady Academy courses on a hybrid retrieval system: limitation-period calculators, flight-disruption tools, and small-claims workflows. CaseCheck verifies citations against CanLII to catch fictitious or AI-hallucinated cases, and documents stay in the browser.</dd>
+          </dl>
+          <p class="blurb"><a class="link" href="https://courtready.ca" target="_blank" rel="noopener">CourtReady.ca</a> · <a class="link" href="https://casecheck.courtready.ca/" target="_blank" rel="noopener">Try CaseCheck</a></p>
+        </div>
+      </article>
+
+      <article class="piece piece--full flagship is-flipped reveal" data-tags="haptics product research">
+        <div class="flagship-media">
+          <div class="media">
+            <img src="Gallery/work/uist.jpg" width="1800" height="1674" alt="MagicPen demonstration at UIST with haptic drawing on a tablet" loading="lazy">
+          </div>
+        </div>
+        <div class="flagship-body">
+          <p class="kicker">Flagship · Founder · SensciLab</p>
+          <h3>MagicPen</h3>
+          <p class="tags">Haptics ㆍ Embodied AI ㆍ Learning</p>
+          <div class="metrics">
+            <div><b>CHI ’20</b><span>Honorable Mention</span></div>
+            <div><b>CHI · UIST</b><span>2024 and 2025 papers on this work</span></div>
+          </div>
+          <dl class="case">
+            <dt>Idea</dt><dd>A pen you can feel: force feedback on a tablet for drawing, learning, and working with an AI agent.</dd>
+            <dt>My role</dt><dd>Founded SensciLab and built MagicPen from scratch.</dd>
+            <dt>Delivered</dt><dd>2.5D force feedback, vibrotactile output, and voice and gesture input on Apple Pencil and iPad, with shared control that guides a hand back toward an AI-generated path.</dd>
+          </dl>
+          <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>MagicPen combines 2.5D force feedback, vibrotactile output, voice and gesture input, and expressive feedback on Apple Pencil and iPad. With shared control, a person can draw freely and feel haptic guidance pull them back toward an AI-generated path.</p>
+            <p>SenseiPen lets people ask by voice, point with the pen, and receive answers through haptics and visuals. The work includes agentic pen interactions for knowledge work in documents, spreadsheets, and presentations.</p>
+            <p>
+              <a class="link" href="https://dl.acm.org/doi/full/10.1145/3706599.3720173" target="_blank" rel="noopener">CHI 2025 — Feel the Connection</a><br>
+              <a class="link" href="https://dl.acm.org/doi/abs/10.1145/3672539.3686753" target="_blank" rel="noopener">UIST 2024 — MagicDraw</a><br>
+              <a class="link" href="https://dl.acm.org/doi/abs/10.1145/3313831.3376134" target="_blank" rel="noopener">CHI 2020 — Phasking on Paper, Honorable Mention</a><br>
+              <a class="link" href="https://senscilab.com/" target="_blank" rel="noopener">SensciLab</a>
+            </p>
+          </div>
+        </details>
+        </div>
+      </article>
+
+      <div class="piece piece--full section-label" data-tags="genai product haptics research">
+        <p class="kicker">Featured</p>
+      </div>
+
+      <article class="piece reveal" data-tags="product genai">
+        <div class="media">
+          <video loop muted playsinline preload="none" data-autoplay width="1280" height="720" poster="Gallery/work/glassbox-poster.jpg" aria-label="GlassBox demo: a block program on a tablet drives a Dash robot through loops and events">
+            <source src="Gallery/work/glassbox-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="caption">
+          <h3>GlassBox</h3>
+          <span class="tags">AI Education ㆍ Robotics ㆍ SensciLab</span>
+        </div>
+        <p class="blurb">Kids snap blocks together to build AI that listens, thinks, and speaks, then drives, draws, and plays music on a Dash robot. Every running block lights up, so the reasoning stays visible.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>More than 50 guided levels take kids from “Say hello” to a helper that makes its own plan, covering loops, events, tool choice, and turning a request into a list of jobs.</p>
+            <p>A Robot Sim shows what Dash would do on screen, and a connected Dash carries out the same steps. GlassBox runs in the browser and on iPhone and iPad.</p>
+            <p><a class="link" href="https://senscilab.com/glassbox/" target="_blank" rel="noopener">GlassBox at SensciLab</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece reveal" data-tags="product">
+        <div class="media media--app">
+          <img src="Gallery/work/brushi-2.jpg" width="1280" height="960" alt="Brushi coloring app where the AI companion responds to a child's drawing" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Brushi — Kids Coloring &amp; Learning Games</h3>
+          <span class="tags">Product ㆍ Kids ㆍ Creative AI</span>
+        </div>
+        <p class="blurb">Kids Coloring &amp; Learning Games: a private, ad-free coloring app from SensciLab. Brushi, its AI companion, responds to what children draw and introduces words through play.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>More than 150 coloring pages across themes such as animals, dinosaurs, ocean, and music, plus free drawing. It works offline, with no accounts and no data collected from children.</p>
+            <p><a class="link" href="https://apps.apple.com/ca/app/kids-coloring-learning-games/id6768167587" target="_blank" rel="noopener">Kids Coloring &amp; Learning Games on the App Store</a><br>
+            <a class="link" href="https://senscilab.com/brushi/" target="_blank" rel="noopener">Brushi at SensciLab</a></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="piece reveal" data-tags="genai product">
+        <div class="media media--wide media--fit">
+          <img src="Gallery/work/xiaoyi.jpg" width="1000" height="609" alt="Xiaoyi Work assistant interface for documents, presentations, and analysis" loading="lazy">
+        </div>
+        <div class="caption">
+          <h3>Xiaoyi Work Skills</h3>
+          <span class="tags">Agentic AI ㆍ Creation</span>
+        </div>
+        <p class="blurb">Skills for an AI work assistant covering image editing, rapid creation from an intent canvas, and export of interactive HTML.</p>
+      </article>
+
+      <div class="piece piece--full section-label" data-tags="genai product haptics research">
+        <p class="kicker">Prototypes &amp; research archive</p>
+      </div>
+
+      <article class="piece reveal" data-tags="genai">
         <div class="stage">
           <video class="stage-phone" loop muted playsinline preload="none" data-autoplay width="470" height="1080" poster="Gallery/work/physics-poster.jpg" aria-label="Screen recording: tapping a ball, heart, flower, and other objects makes the two friends in the photo react">
             <source src="Gallery/work/physics-demo.mp4" type="video/mp4">
@@ -807,31 +1021,7 @@
         </details>
       </article>
 
-      <article class="piece piece--narrow reveal" data-tags="haptics product research">
-        <div class="media media--portrait">
-          <img src="Gallery/work/uist.jpg" width="1800" height="1674" alt="MagicPen demonstration at UIST with haptic drawing on a tablet" loading="lazy">
-        </div>
-        <div class="caption">
-          <h3>MagicPen</h3>
-          <span class="tags">Haptics ㆍ Embodied AI ㆍ Learning</span>
-        </div>
-        <p class="blurb">I founded SensciLab and built MagicPen from scratch: force feedback on a tablet, for drawing, learning, and working with an AI agent.</p>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>MagicPen combines 2.5D force feedback, vibrotactile output, voice and gesture input, and expressive feedback on Apple Pencil and iPad. With shared control, a person can draw freely and feel haptic guidance pull them back toward an AI-generated path.</p>
-            <p>SenseiPen lets people ask by voice, point with the pen, and receive answers through haptics and visuals. The work includes agentic pen interactions for knowledge work in documents, spreadsheets, and presentations.</p>
-            <p>
-              <a class="link" href="https://dl.acm.org/doi/full/10.1145/3706599.3720173" target="_blank" rel="noopener">CHI 2025 — Feel the Connection</a><br>
-              <a class="link" href="https://dl.acm.org/doi/abs/10.1145/3672539.3686753" target="_blank" rel="noopener">UIST 2024 — MagicDraw</a><br>
-              <a class="link" href="https://dl.acm.org/doi/abs/10.1145/3313831.3376134" target="_blank" rel="noopener">CHI 2020 — Phasking on Paper, Honorable Mention</a><br>
-              <a class="link" href="https://senscilab.com/" target="_blank" rel="noopener">SensciLab</a>
-            </p>
-          </div>
-        </details>
-      </article>
-
-      <article class="piece piece--wide piece--offset-sm reveal" data-tags="genai research">
+      <article class="piece reveal" data-tags="genai research">
         <div class="media">
           <video loop muted playsinline preload="none" data-autoplay width="720" height="814" poster="Gallery/work/emotion-poster.jpg" aria-label="Screen recording of the iPad app: facial landmark motion arrows on a live face while the on-device model names the emotion, such as neutral, happy, or angry">
             <source src="Gallery/work/emotion-demo.mp4" type="video/mp4">
@@ -851,26 +1041,7 @@
         </details>
       </article>
 
-      <article class="piece piece--narrow reveal" data-tags="product">
-        <div class="media media--app">
-          <img src="Gallery/work/brushi-2.jpg" width="1280" height="960" alt="Brushi coloring app where the AI companion responds to a child's drawing" loading="lazy">
-        </div>
-        <div class="caption">
-          <h3>Brushi — Kids Coloring &amp; Learning Games</h3>
-          <span class="tags">Product ㆍ Kids ㆍ Creative AI</span>
-        </div>
-        <p class="blurb">Kids Coloring &amp; Learning Games: a private, ad-free coloring app from SensciLab. Brushi, its AI companion, responds to what children draw and introduces words through play.</p>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>More than 150 coloring pages across themes such as animals, dinosaurs, ocean, and music, plus free drawing. It works offline, with no accounts and no data collected from children.</p>
-            <p><a class="link" href="https://apps.apple.com/ca/app/kids-coloring-learning-games/id6768167587" target="_blank" rel="noopener">Kids Coloring &amp; Learning Games on the App Store</a><br>
-            <a class="link" href="https://senscilab.com/brushi/" target="_blank" rel="noopener">Brushi at SensciLab</a></p>
-          </div>
-        </details>
-      </article>
-
-      <article class="piece piece--narrow piece--offset reveal" data-tags="genai research">
+      <article class="piece reveal" data-tags="genai research">
         <div class="stage">
           <video class="stage-phone" loop muted playsinline preload="none" data-autoplay width="524" height="1080" poster="Gallery/work/gvl-vision-poster.jpg" aria-label="Screen recording of the GVL Vision iPhone app running depth and surface normals on the device">
             <source src="Gallery/work/gvl-vision-demo.mp4" type="video/mp4">
@@ -883,24 +1054,7 @@
         <p class="blurb">iPhone experiments that run perception and generation on the device: depth, surface normals, scene segmentation, finding an object from a description, image editing, and text-to-image.</p>
       </article>
 
-      <article class="piece piece--wide reveal" data-tags="haptics product">
-        <a class="media media--land" href="https://senscilab.com/cricket/" target="_blank" rel="noopener" aria-label="Cricket at SensciLab">
-          <img src="Gallery/work/cricket.jpg" width="1800" height="1451" alt="Cricket haptic wellness device" loading="lazy">
-        </a>
-        <div class="caption">
-          <h3><a href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket</a></h3>
-          <span class="tags">Haptics ㆍ Wellness ㆍ SensciLab</span>
-        </div>
-        <p class="blurb">A SensciLab haptic device for vibroacoustic therapy, shaped to produce gentle acoustic vibration for relaxation and focus.</p>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p><a class="link" href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket at SensciLab</a></p>
-          </div>
-        </details>
-      </article>
-
-      <article class="piece piece--narrow reveal" data-tags="genai">
+      <article class="piece reveal" data-tags="genai">
         <div class="media photo-rank" role="img" aria-label="Illustration of Smart Photo ranking Live Photo frames against a reference expression">
           <p class="rank-label">SmartPhoto · On device</p>
           <p class="rank-title">Find the closest expression.</p>
@@ -917,47 +1071,19 @@
         <p class="blurb">An iPhone prototype that ranks candidate photos, and every frame of a Live Photo, against a reference expression. It compares facial landmark geometry with learned expression embeddings, on the device.</p>
       </article>
 
-      <article class="piece piece--narrow piece--offset-sm reveal" data-tags="product">
-        <div class="media media--land media--fit">
-          <img src="Gallery/work/courtready.jpg" width="1536" height="1450" alt="CourtReady Academy course page" loading="lazy">
-        </div>
+      <article class="piece reveal" data-tags="haptics product">
+        <a class="media media--land" href="https://senscilab.com/cricket/" target="_blank" rel="noopener" aria-label="Cricket at SensciLab">
+          <img src="Gallery/work/cricket.jpg" width="1800" height="1451" alt="Cricket haptic wellness device" loading="lazy">
+        </a>
         <div class="caption">
-          <h3>CourtReady</h3>
-          <span class="tags">Civic Tech ㆍ Language Models</span>
+          <h3><a href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket</a></h3>
+          <span class="tags">Haptics ㆍ Wellness ㆍ SensciLab</span>
         </div>
-        <p class="blurb">Co-founded CourtReady.ca, with free legal tools and education for Canadians. A hybrid retrieval system supports limitation-period calculators, flight-disruption tools, and small-claims workflows.</p>
+        <p class="blurb">A SensciLab haptic device for vibroacoustic therapy, shaped to produce gentle acoustic vibration for relaxation and focus.</p>
         <details class="more">
           <summary>Read more</summary>
           <div class="more-body">
-            <p><a class="link" href="https://courtready.ca" target="_blank" rel="noopener">CourtReady.ca</a></p>
-          </div>
-        </details>
-      </article>
-
-      <article class="piece piece--wide reveal" data-tags="genai product">
-        <div class="media media--wide media--fit">
-          <img src="Gallery/work/xiaoyi.jpg" width="1000" height="609" alt="Xiaoyi Work assistant interface for documents, presentations, and analysis" loading="lazy">
-        </div>
-        <div class="caption">
-          <h3>Xiaoyi Work Skills</h3>
-          <span class="tags">Agentic AI ㆍ Creation</span>
-        </div>
-        <p class="blurb">Skills for an AI work assistant covering image editing, rapid creation from an intent canvas, and export of interactive HTML.</p>
-      </article>
-
-      <article class="piece piece--narrow reveal" data-tags="product">
-        <div class="media media--land media--fit">
-          <img src="Gallery/casecheck-findings.png" width="1024" height="504" alt="CaseCheck findings on fictitious citations and AI misuse in Canadian court decisions" loading="lazy">
-        </div>
-        <div class="caption">
-          <h3>CaseCheck</h3>
-          <span class="tags">Legal Tech ㆍ AI Safety</span>
-        </div>
-        <p class="blurb">A browser tool that checks citations in legal submissions against CanLII, helping catch fictitious or AI-hallucinated cases. Documents stay in the browser. Customers include the Immigration and Refugee Board of Canada.</p>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p><a class="link" href="https://casecheck.courtready.ca/" target="_blank" rel="noopener">Try CaseCheck</a></p>
+            <p><a class="link" href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket at SensciLab</a></p>
           </div>
         </details>
       </article>
@@ -1018,7 +1144,7 @@
         <p class="kicker">A little about how I think</p>
         <h2>I prototype before I theorize. I design for trust first, then build capability on top of it.</h2>
         <div class="about-copy">
-          <p>I’m a Staff Research Engineer at <strong>Huawei HMI Lab</strong>, with a Ph.D. in Computer Science (HCI) from UBC. My work sits where human–machine interaction, applied machine learning, and product meet.</p>
+          <p>I’m a Staff Research Engineer at <strong>Huawei HMI Lab</strong>, with a Ph.D. in Computer Science (HCI) from UBC, and an MBA candidate at Arizona State University (expected February 2027). My work sits where human–machine interaction, applied machine learning, and product meet.</p>
           <p>I led the virtual keyboard and trackpad on the <strong>MateBook Fold</strong> and helped bring <strong>M-Pencil Pro</strong> AI gestures from lab to product. I <strong>founded SensciLab</strong> and <strong>built MagicPen from scratch</strong>, and shipped <strong>Brushi</strong>. Recent work explores controllable generative image editing, physics-triggered generation, and explainable emotion on the device.</p>
           <p>Across these projects, the question moved from how AI can do more to how people and intelligent systems can collaborate. Published at CHI and UIST, with a CHI Honorable Mention and 10+ patents.</p>
         </div>
@@ -1049,6 +1175,11 @@
         </div>
 
         <p class="timeline-label" style="margin-top:2.2rem">Education</p>
+        <div class="t-item">
+          <div class="year">Expected Feb 2027</div>
+          <div class="role">MBA</div>
+          <div class="where">Arizona State University</div>
+        </div>
         <div class="t-item">
           <div class="year">2016 – 2021</div>
           <div class="role">Ph.D., Computer Science</div>
@@ -1111,6 +1242,11 @@
         pieces.forEach(piece => {
           const tags = (piece.dataset.tags || '').split(/\s+/);
           piece.hidden = !(filter === 'all' || tags.includes(filter));
+        });
+        document.querySelectorAll('.gallery > .section-label').forEach(label => {
+          let el = label.nextElementSibling, any = false;
+          while (el && !el.classList.contains('section-label')) { if (!el.hidden) any = true; el = el.nextElementSibling; }
+          label.hidden = !any;
         });
         layoutGallery();
       });
