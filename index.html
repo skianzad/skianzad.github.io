@@ -473,7 +473,8 @@
 
     .index-row {
       display: grid;
-      grid-template-columns: 4rem 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2rem;
       gap: 1rem;
       align-items: baseline;
       padding: 1.25rem 0;
@@ -484,10 +485,10 @@
     .index-row h3 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
       letter-spacing: -0.02em;
     }
-    .index-row p { color: var(--muted); font-size: .86rem; margin-top: .25rem; max-width: 52rem; }
+    .index-row p { font-family: var(--sans); color: var(--muted); font-size: .92rem; margin-top: .25rem; max-width: 52rem; }
     .index-row .tags { font-size: .76rem; white-space: nowrap; }
     .research-list { margin-top: 1rem; }
 
@@ -588,7 +589,7 @@
       margin: 1.6rem auto 0;
       font-family: var(--serif);
       font-style: italic;
-      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
     }
     .contact p.invite {
       margin: 1rem auto 0;
@@ -669,8 +670,8 @@
       .gallery { row-gap: 3.4rem; }
       .about-grid { grid-template-columns: 1fr; }
       .caption { flex-direction: column; gap: .25rem; }
-      .index-row { grid-template-columns: 2.4rem 1fr; }
-      .index-row .tags { grid-column: 2; }
+      .index-row { grid-template-columns: 1fr; gap: .5rem; }
+      .index-row .tags { grid-column: 1; }
       .work-head { flex-direction: column; align-items: flex-start; }
       .filters { justify-content: flex-start; }
       .scroll-cue { display: none; }
@@ -783,6 +784,7 @@
       <li><a href="#top" aria-current="page">Home</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="research.html">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -1095,48 +1097,6 @@
           </details>
         </article>
       </div>
-
-      <article class="piece piece--full reveal" data-tags="research haptics">
-        <h2 class="section-title" style="margin-bottom:.4rem">Earlier research</h2>
-        <div class="research-list">
-          <div class="index-row">
-            <div>
-              <h3>Coiled Nylon Actuators &amp; Artificial Muscle</h3>
-              <p>M.Sc. research at the UBC Molecular Mechatronics Lab on thermally driven coiled nylon actuators, variable stiffness, and cooling strategies.</p>
-            </div>
-            <span class="tags">Research, Mechatronics</span>
-          </div>
-          <div class="index-row">
-            <div>
-              <h3>Force Feedback for Grounding in Collaborative Learning</h3>
-              <p>How shared tactile evidence helps pairs of learners build mutual understanding, studied across pressure, collision, and electrostatics with haptic devices.</p>
-            </div>
-            <span class="tags">Haptics, Learning</span>
-          </div>
-          <div class="index-row">
-            <div>
-              <h3>Accountability-Aware Voice Interfaces</h3>
-              <p>With Samsung Research Canada, a framework for home-appliance voice interfaces that balances automation, recommendation, instruction, and direct commands. Hidden-feature discovery rose 30%, and user errors fell 20%.</p>
-            </div>
-            <span class="tags">Voice, HCI</span>
-          </div>
-          <div class="index-row">
-            <div>
-              <h3>M-Pencil Pro</h3>
-              <p>Voice and AI gestures, paper-like tactile textures, and pen interactions moved from research prototypes into commercial hardware.</p>
-            </div>
-            <span class="tags">Product, Pen, AI</span>
-          </div>
-          <div class="index-row">
-            <div>
-              <h3>Laparoscopic Force Control &amp; Private Medical Learning</h3>
-              <p>Force-controlled laparoscopic instruments using shape-memory alloy actuation, and a platform for distributed learning on private medical imaging data.</p>
-            </div>
-            <span class="tags">Robotics, Machine Learning</span>
-          </div>
-        </div>
-        <p class="blurb" style="margin-top:1.2rem"><a class="link" href="publications.html">All publications and patents</a></p>
-      </article>
 
     </div>
   </section>
