@@ -580,26 +580,6 @@
       text-align: center;
       overflow: hidden;
     }
-    .marquee {
-      overflow: hidden;
-      white-space: nowrap;
-      margin: 0 calc(-1 * clamp(1.1rem, 3vw, 2.6rem));
-    }
-    .marquee-track {
-      display: inline-flex;
-      animation: marquee 28s linear infinite;
-    }
-    .marquee span {
-      font-family: var(--serif);
-      font-size: clamp(3rem, 9vw, 8.5rem);
-      line-height: 1;
-      letter-spacing: -0.03em;
-      padding-right: .35em;
-    }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
     .contact-line {
       margin: 1.6rem auto 0;
       font-family: var(--serif);
@@ -697,8 +677,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-media img,
-      .marquee-track { animation: none; }
+      .hero-media img { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .media img, .media video { transition: none; }
     }
@@ -1108,14 +1087,6 @@
   </section>
 
   <section class="contact" id="contact">
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Thank you for being here ☻</span>
-        <span>Thank you for being here ☻</span>
-        <span>Thank you for being here ☻</span>
-        <span>Thank you for being here ☻</span>
-      </div>
-    </div>
     <p class="contact-line">Let’s make something worth remembering.</p>
     <p class="invite">Have an ambitious idea, a research question, or an interaction that needs a fresh perspective? Let’s talk.</p>
     <div class="contact-links">
