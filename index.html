@@ -17,19 +17,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --ink: #111111;
-      --paper: #efeae2;
-      --paper-2: #e6e0d6;
-      --cream: #f4f0e8;
-      --muted: #5f5a53;
+      --paper: #fafafa;
+      --paper-2: #f0f0f0;
+      --cream: #f5f5f5;
+      --muted: #5c5c5c;
       --line: rgba(17, 17, 17, 0.16);
-      --serif: "Instrument Serif", "Times New Roman", serif;
+      --serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
       --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
     }
@@ -66,7 +66,7 @@
     .nav.is-scrolled {
       mix-blend-mode: normal;
       color: var(--ink);
-      background: rgba(239, 234, 226, .94);
+      background: rgba(250, 250, 250, .94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -77,7 +77,7 @@
     .nav.is-scrolled.on-dark {
       color: var(--cream);
       background: rgba(17, 17, 17, .92);
-      border-bottom-color: rgba(244, 240, 232, .16);
+      border-bottom-color: rgba(255, 255, 255, .16);
     }
     #work, #about, #contact { scroll-margin-top: 5rem; }
     .nav-brand {
@@ -187,7 +187,7 @@
       font-size: .78rem;
       letter-spacing: .04em;
       text-transform: uppercase;
-      color: rgba(244, 240, 232, .72);
+      color: rgba(255, 255, 255, .72);
     }
     .scroll-cue {
       position: absolute;
@@ -382,8 +382,7 @@
     .photo-rank {
       aspect-ratio: 4 / 3;
       background:
-        radial-gradient(circle at 78% 18%, rgba(255,255,255,.55), transparent 38%),
-        linear-gradient(160deg, #ddd4c6 0%, #cfc4b4 55%, #b9ad9c 100%);
+        #ececec;
       color: var(--ink);
       padding: clamp(1.2rem, 3vw, 2rem);
       display: flex;
@@ -619,11 +618,7 @@
       letter-spacing: .04em;
     }
 
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
-    }
+    .js .reveal { opacity: 1; }
     .js .reveal.is-visible { opacity: 1; transform: none; }
 
     @media (max-width: 900px) {
@@ -755,6 +750,22 @@
       .flagship.is-flipped .flagship-media { order: 0; }
       .duo-grid { grid-template-columns: 1fr; }
     }
+
+    /* Display type: plain sans, sentence case. */
+    .hero h1, .hero-lead, .statement p, .work-head h2, .caption h3, .flagship-body h3,
+    .about h2, .stats b, .metrics b, .index-row h3, .research-list h3 {
+      text-transform: none;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 6rem); line-height: 1; max-width: 14ch; }
+    .hero-lead { font-weight: 400; letter-spacing: -0.01em; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; }
+    .hero-meta { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+    .statement p { font-weight: 500; }
+    .stats b, .metrics b { letter-spacing: -0.04em; }
+    .section-title { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .section-label { padding-top: 1.4rem; }
+    .nav-brand { text-transform: none; font-weight: 600; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
   </style>
 </head>
 <body>
@@ -776,20 +787,18 @@
       <img src="Gallery/work/hero-magicpen-1400.jpg" srcset="Gallery/work/hero-magicpen-1400.jpg 1400w, Gallery/work/hero-magicpen-2800.jpg 2800w" sizes="(max-width: 900px) 160vw, 90vw" width="2800" height="1854" alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-copy">
-      <h1>I turn emerging AI into <em>products people</em> actually use.</h1>
+      <h1>I turn emerging AI into products people use.</h1>
       <p class="hero-lead">Research engineer, product builder, and founder working where AI, human interaction, and consumer technology meet.</p>
       <div class="hero-meta">
-        <span>PhD · UBC</span>
-        <span>MBA Candidate · ASU</span>
-        <span>Staff Research Engineer · Huawei</span>
-        <span>Founder · SensciLab</span>
+        <span>Staff Research Engineer, Huawei</span>
+        <span>Founder, SensciLab</span>
+        <span>PhD, UBC</span>
+        <span>MBA candidate, ASU</span>
       </div>
     </div>
-    <a class="scroll-cue" href="#work">Scroll to explore ↓</a>
   </header>
 
   <section class="statement" aria-label="Introduction">
-    <p class="kicker">From emerging technology to shipped product</p>
     <p>I find the commercial potential, design the experience, lead development, and ship.</p>
   </section>
 
@@ -808,7 +817,7 @@
     <div class="gallery">
 
       <div class="piece piece--full section-label" data-tags="genai product haptics research">
-        <p class="kicker">Flagship work</p>
+        <h2 class="section-title">Flagship work</h2>
       </div>
 
       <article class="piece piece--full flagship reveal" data-tags="product haptics">
@@ -820,9 +829,8 @@
           </div>
         </div>
         <div class="flagship-body">
-          <p class="kicker">Flagship · Huawei · Shipped</p>
           <h3>Virtual Keyboard &amp; Trackpad, MateBook Fold</h3>
-          <p class="tags">Product ㆍ HCI ㆍ Haptics ㆍ Applied ML</p>
+          <p class="tags">Product, HCI, Haptics, Applied ML</p>
           <div class="metrics">
             <div><b>49.3%</b><span>NSS at launch, up from −55% in early beta</span></div>
             <div><b>+15%</b><span>Typing efficiency</span></div>
@@ -854,9 +862,8 @@
           </div>
         </div>
         <div class="flagship-body">
-          <p class="kicker">Flagship · Co-founder · Legal tech</p>
           <h3>CourtReady &amp; CaseCheck</h3>
-          <p class="tags">Civic Tech ㆍ Legal AI ㆍ Entrepreneurship</p>
+          <p class="tags">Civic Tech, Legal AI, Entrepreneurship</p>
           <div class="metrics">
             <div><b>12,000+</b><span>Canadians reached</span></div>
             <div><b>34+</b><span>Law firm relationships</span></div>
@@ -867,7 +874,7 @@
             <dt>My role</dt><dd>Co-founded CourtReady.ca and built its legal tools and CaseCheck.</dd>
             <dt>Delivered</dt><dd>Free tools and CourtReady Academy courses on a hybrid retrieval system: limitation-period calculators, flight-disruption tools, and small-claims workflows. CaseCheck verifies citations against CanLII to catch fictitious or AI-hallucinated cases, and documents stay in the browser.</dd>
           </dl>
-          <p class="blurb"><a class="link" href="https://courtready.ca" target="_blank" rel="noopener">CourtReady.ca</a> · <a class="link" href="https://casecheck.courtready.ca/" target="_blank" rel="noopener">Try CaseCheck</a></p>
+          <p class="blurb"><a class="link" href="https://courtready.ca" target="_blank" rel="noopener">CourtReady.ca</a>&nbsp;&nbsp;&nbsp;<a class="link" href="https://casecheck.courtready.ca/" target="_blank" rel="noopener">Try CaseCheck</a></p>
         </div>
       </article>
 
@@ -878,12 +885,11 @@
           </div>
         </div>
         <div class="flagship-body">
-          <p class="kicker">Flagship · Founder · SensciLab</p>
           <h3>MagicPen</h3>
-          <p class="tags">Haptics ㆍ Embodied AI ㆍ Learning</p>
+          <p class="tags">Haptics, Embodied AI, Learning</p>
           <div class="metrics">
             <div><b>CHI ’20</b><span>Honorable Mention</span></div>
-            <div><b>CHI · UIST</b><span>2024 and 2025 papers on this work</span></div>
+            <div><b>CHI, UIST</b><span>2024 and 2025 papers on this work</span></div>
           </div>
           <dl class="case">
             <dt>Idea</dt><dd>A pen you can feel: force feedback on a tablet for drawing, learning, and working with an AI agent.</dd>
@@ -907,7 +913,7 @@
       </article>
 
       <div class="piece piece--full section-label" data-tags="genai product haptics research">
-        <p class="kicker">Featured</p>
+        <h2 class="section-title">Featured</h2>
       </div>
 
       <article class="piece reveal" data-tags="product genai">
@@ -918,7 +924,7 @@
         </div>
         <div class="caption">
           <h3>GlassBox</h3>
-          <span class="tags">AI Education ㆍ Robotics ㆍ SensciLab</span>
+          <span class="tags">AI Education, Robotics, SensciLab</span>
         </div>
         <p class="blurb">Kids snap blocks together to build AI that listens, thinks, and speaks, then drives, draws, and plays music on a Dash robot. Every running block lights up, so the reasoning stays visible.</p>
         <details class="more">
@@ -937,7 +943,7 @@
         </div>
         <div class="caption">
           <h3>Brushi — Kids Coloring &amp; Learning Games</h3>
-          <span class="tags">Product ㆍ Kids ㆍ Creative AI</span>
+          <span class="tags">Product, Kids, Creative AI</span>
         </div>
         <p class="blurb">Kids Coloring &amp; Learning Games: a private, ad-free coloring app from SensciLab. Brushi, its AI companion, responds to what children draw and introduces words through play.</p>
         <details class="more">
@@ -956,13 +962,13 @@
         </div>
         <div class="caption">
           <h3>Xiaoyi Work Skills</h3>
-          <span class="tags">Agentic AI ㆍ Creation</span>
+          <span class="tags">Agentic AI, Creation</span>
         </div>
         <p class="blurb">Skills for an AI work assistant covering image editing, rapid creation from an intent canvas, and export of interactive HTML.</p>
       </article>
 
       <div class="piece piece--full section-label" data-tags="genai product haptics research">
-        <p class="kicker">Prototypes &amp; research archive</p>
+        <h2 class="section-title">Prototypes and research archive</h2>
       </div>
 
       <article class="piece reveal" data-tags="genai">
@@ -973,7 +979,7 @@
         </div>
         <div class="caption">
           <h3>Physics-Triggered Generative Moments</h3>
-          <span class="tags">Generative AI ㆍ Physics ㆍ Play</span>
+          <span class="tags">Generative AI, Physics, Play</span>
         </div>
         <p class="blurb">A physics engine decides when and where. Generative AI decides what happens. A still photo becomes a playable scene and a shareable GIF.</p>
         <details class="more">
@@ -993,7 +999,7 @@
         </div>
         <div class="caption">
           <h3>Explainable Emotional Modeling</h3>
-          <span class="tags">On-device AI ㆍ Vision ㆍ Emotion</span>
+          <span class="tags">On-device AI, Vision, Emotion</span>
         </div>
         <p class="blurb">An on-device vision-language model reads facial landmarks and movement, describes the visible cues, and names the emotion with an explanation a person can check.</p>
         <details class="more">
@@ -1013,14 +1019,14 @@
         </div>
         <div class="caption">
           <h3>On-Device Generative Vision</h3>
-          <span class="tags">On-device AI ㆍ iPhone ㆍ Vision</span>
+          <span class="tags">On-device AI, iPhone, Vision</span>
         </div>
         <p class="blurb">iPhone experiments that run perception and generation on the device: depth, surface normals, scene segmentation, finding an object from a description, image editing, and text-to-image.</p>
       </article>
 
       <article class="piece reveal" data-tags="genai">
         <div class="media photo-rank" role="img" aria-label="Illustration of Smart Photo ranking Live Photo frames against a reference expression">
-          <p class="rank-label">SmartPhoto · On device</p>
+          <p class="rank-label">SmartPhoto, on device</p>
           <p class="rank-title">Find the closest expression.</p>
           <ol>
             <li><span>01</span> Reference expression</li>
@@ -1030,7 +1036,7 @@
         </div>
         <div class="caption">
           <h3>Smart Photo</h3>
-          <span class="tags">On-device AI ㆍ Photography</span>
+          <span class="tags">On-device AI, Photography</span>
         </div>
         <p class="blurb">An iPhone prototype that ranks candidate photos, and every frame of a Live Photo, against a reference expression. It compares facial landmark geometry with learned expression embeddings, on the device.</p>
       </article>
@@ -1041,7 +1047,7 @@
         </a>
         <div class="caption">
           <h3><a href="https://senscilab.com/cricket/" target="_blank" rel="noopener">Cricket</a></h3>
-          <span class="tags">Haptics ㆍ Wellness ㆍ SensciLab</span>
+          <span class="tags">Haptics, Wellness, SensciLab</span>
         </div>
         <p class="blurb">A SensciLab haptic device for vibroacoustic therapy, shaped to produce gentle acoustic vibration for relaxation and focus.</p>
         <details class="more">
@@ -1065,9 +1071,8 @@
           <p class="media-note">Recorded in the Chinese interface. Left: tap an object to recolor, move, or resize it. Right: choose a sky, then scale the clouds.</p>
         </div>
         <div class="flagship-body">
-          <p class="kicker">Generative AI · Prototype</p>
           <h3>Controllable Generative Image Editing</h3>
-          <p class="tags">Generative AI ㆍ Photo Editing ㆍ Mobile</p>
+          <p class="tags">Generative AI, Photo Editing, Mobile</p>
           <dl class="case">
             <dt>Problem</dt><dd>Prompt-based editors flatten every request into a new picture, so small changes are hard to make, undo, or reuse.</dd>
             <dt>Approach</dt><dd>A control layer outside any single image model keeps the structure behind each edit, so results stay controllable, reversible, and reusable.</dd>
@@ -1090,47 +1095,42 @@
       </article>
 
       <article class="piece piece--full reveal" data-tags="research haptics">
-        <p class="kicker" style="margin-bottom:.4rem">Earlier research</p>
+        <h2 class="section-title" style="margin-bottom:.4rem">Earlier research</h2>
         <div class="research-list">
           <div class="index-row">
-            <span class="num">01</span>
             <div>
               <h3>Coiled Nylon Actuators &amp; Artificial Muscle</h3>
               <p>M.Sc. research at the UBC Molecular Mechatronics Lab on thermally driven coiled nylon actuators, variable stiffness, and cooling strategies.</p>
             </div>
-            <span class="tags">Research ㆍ Mechatronics</span>
+            <span class="tags">Research, Mechatronics</span>
           </div>
           <div class="index-row">
-            <span class="num">02</span>
             <div>
               <h3>Force Feedback for Grounding in Collaborative Learning</h3>
               <p>How shared tactile evidence helps pairs of learners build mutual understanding, studied across pressure, collision, and electrostatics with haptic devices.</p>
             </div>
-            <span class="tags">Haptics ㆍ Learning</span>
+            <span class="tags">Haptics, Learning</span>
           </div>
           <div class="index-row">
-            <span class="num">03</span>
             <div>
               <h3>Accountability-Aware Voice Interfaces</h3>
               <p>With Samsung Research Canada, a framework for home-appliance voice interfaces that balances automation, recommendation, instruction, and direct commands. Hidden-feature discovery rose 30%, and user errors fell 20%.</p>
             </div>
-            <span class="tags">Voice ㆍ HCI</span>
+            <span class="tags">Voice, HCI</span>
           </div>
           <div class="index-row">
-            <span class="num">04</span>
             <div>
               <h3>M-Pencil Pro</h3>
               <p>Voice and AI gestures, paper-like tactile textures, and pen interactions moved from research prototypes into commercial hardware.</p>
             </div>
-            <span class="tags">Product ㆍ Pen ㆍ AI</span>
+            <span class="tags">Product, Pen, AI</span>
           </div>
           <div class="index-row">
-            <span class="num">05</span>
             <div>
               <h3>Laparoscopic Force Control &amp; Private Medical Learning</h3>
               <p>Force-controlled laparoscopic instruments using shape-memory alloy actuation, and a platform for distributed learning on private medical imaging data.</p>
             </div>
-            <span class="tags">Robotics ㆍ Machine Learning</span>
+            <span class="tags">Robotics, Machine Learning</span>
           </div>
         </div>
         <p class="blurb" style="margin-top:1.2rem"><a class="link" href="publications.html">All publications and patents</a></p>
@@ -1142,7 +1142,6 @@
   <section class="about" id="about">
     <div class="about-grid">
       <div>
-        <p class="kicker">A little about how I think</p>
         <h2>I prototype before I theorize. I design for trust first, then build capability on top of it.</h2>
         <div class="about-copy">
           <p>I’m a Staff Research Engineer at <strong>Huawei HMI Lab</strong>, with a Ph.D. in Computer Science (HCI) from UBC, and an MBA candidate at Arizona State University (expected February 2027). My work sits where human–machine interaction, applied machine learning, and product meet.</p>
@@ -1150,10 +1149,10 @@
           <p>Across these projects, the question moved from how AI can do more to how people and intelligent systems can collaborate. Published at CHI and UIST, with a CHI Honorable Mention and 10+ patents.</p>
         </div>
         <div class="stats">
-          <div><b>2</b><span>Products shipped<br>M-Pencil Pro · MateBook Fold</span></div>
+          <div><b>2</b><span>Products shipped<br>M-Pencil Pro, MateBook Fold</span></div>
           <div><b>10+</b><span>Patents granted, filed, and published</span></div>
           <div><b>CHI ’20</b><span>Honorable Mention<br>Phasking on Paper</span></div>
-          <div><b>CHI · UIST</b><span>Peer-reviewed publications and demos</span></div>
+          <div><b>CHI, UIST</b><span>Peer-reviewed publications and demos</span></div>
         </div>
       </div>
 
@@ -1162,7 +1161,7 @@
         <div class="t-item">
           <div class="year">2021 – Present</div>
           <div class="role">Staff Research Engineer</div>
-          <div class="where">Huawei HMI Lab · 2012 Labs<br>MateBook Fold · M-Pencil Pro · Generative interaction</div>
+          <div class="where">Huawei HMI Lab, 2012 Labs<br>MateBook Fold, M-Pencil Pro, generative interaction</div>
         </div>
         <div class="t-item">
           <div class="year">2025 – Present</div>
@@ -1172,7 +1171,7 @@
         <div class="t-item">
           <div class="year">2023 – Present</div>
           <div class="role">Founder, SensciLab</div>
-          <div class="where">Built MagicPen from scratch · Brushi · Cricket</div>
+          <div class="where">Built MagicPen from scratch; Brushi; Cricket</div>
         </div>
 
         <p class="timeline-label" style="margin-top:2.2rem">Education</p>
@@ -1184,17 +1183,17 @@
         <div class="t-item">
           <div class="year">2016 – 2021</div>
           <div class="role">Ph.D., Computer Science</div>
-          <div class="where">University of British Columbia · Human–computer interaction</div>
+          <div class="where">University of British Columbia, human–computer interaction</div>
         </div>
         <div class="t-item">
           <div class="year">2013 – 2015</div>
           <div class="role">M.Sc., Electrical &amp; Computer Engineering</div>
-          <div class="where">University of British Columbia · Smart actuators</div>
+          <div class="where">University of British Columbia, smart actuators</div>
         </div>
         <div class="t-item">
           <div class="year">2007 – 2012</div>
           <div class="role">B.Sc., Electrical Engineering</div>
-          <div class="where">K. N. Toosi University of Technology · Control</div>
+          <div class="where">K. N. Toosi University of Technology, control</div>
         </div>
       </div>
     </div>
@@ -1213,7 +1212,7 @@
 
   <footer>
     <p>© 2026 Soheil Kianzad</p>
-    <p>Human–machine interaction · Generative AI · Haptics</p>
+    <p>Human–machine interaction, generative AI, and haptics</p>
   </footer>
 
   <script>
