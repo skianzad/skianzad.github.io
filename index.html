@@ -373,6 +373,8 @@
     /* Recordings captured on a light mockup background. */
     .stage--light { background: linear-gradient(#ded9cf, #cdc9be); }
     .stage--light .stage-phone { border-radius: 0; background: transparent; }
+    /* Two recordings side by side. */
+    .stage--duo { --h: min(600px, 40vw); }
 
     .photo-rank {
       aspect-ratio: 4 / 3;
@@ -652,6 +654,7 @@
       }
       .gallery { grid-template-columns: 1fr; }
       .stage { --h: min(640px, 115vw); --gap: .5rem; }
+      .stage--duo { --h: 78vw; }
       .piece,
       .piece--wide,
       .piece--narrow,
@@ -733,17 +736,41 @@
 
     <div class="gallery">
 
+      <article class="piece piece--wide reveal" data-tags="product haptics">
+        <div class="media media--wide">
+          <video autoplay loop muted playsinline preload="metadata" width="1944" height="1050" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
+            <source src="Gallery/huawei-matebook-fold-ultimate-design-virtual-keyboard.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="caption">
+          <h3>Virtual Keyboard &amp; Trackpad, MateBook Fold</h3>
+          <span class="tags">Product ㆍ HCI ㆍ Haptics ㆍ Applied ML</span>
+        </div>
+        <p class="blurb">Led research, design, and validation of Huawei’s production virtual keyboard and trackpad for the 18-inch MateBook Fold. User satisfaction moved from −55% NSS in early beta to 49.3% at launch.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <div class="more-body">
+            <p>The hard problems were accidental touch, missing tactile feedback, slow typing, reach, and fatigue. The system combines resting-hand and palm rejection, haptic confirmation for key presses and boundaries, and an adaptive Gaussian model that learns each person’s typing pattern.</p>
+            <p>Under the hood: touch-offset models, language models for blind typing, multimodal state machines for pointing, and the first HarmonyOS virtual trackpad experience. Typing efficiency improved by 15%, with 5+ related patents.</p>
+            <p><a class="link" href="https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/" target="_blank" rel="noopener">MateBook Fold Ultimate Design</a></p>
+          </div>
+        </details>
+      </article>
+
       <article class="piece piece--wide reveal" data-tags="genai research">
-        <div class="stage stage--light">
+        <div class="stage stage--light stage--duo">
           <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="522" height="1080" poster="Gallery/work/object-edit-poster.jpg" aria-label="Screen recording at 2x speed: selecting chairs and plants in a living room to recolor, move, and resize them, then adjusting face regions in a portrait">
             <source src="Gallery/work/object-edit-demo.mp4" type="video/mp4">
+          </video>
+          <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="532" height="1080" poster="Gallery/work/sky-edit-poster.jpg" aria-label="Screen recording of the sky editor: choosing a replacement sky and resizing the cloud layer with a slider">
+            <source src="Gallery/work/sky-edit-demo.mp4" type="video/mp4">
           </video>
         </div>
         <div class="caption">
           <h3>Controllable Generative Image Editing</h3>
-          <span class="tags">Generative AI ㆍ Interaction ㆍ Mobile</span>
+          <span class="tags">Generative AI ㆍ Photo Editing ㆍ Mobile</span>
         </div>
-        <p class="blurb">Most editors flatten a prompt into a new picture. This work keeps the structure behind each edit, so a result stays controllable, reversible, and reusable.</p>
+        <p class="blurb">Most editors flatten a prompt into a new picture. This work keeps the structure behind each edit, so a result stays controllable, reversible, and reusable. Local scene controls let people change a sky, adjust a crowd, recolor clothing, or rearrange a room with per-object choices instead of rewriting a prompt for every small change.</p>
         <details class="more">
           <summary>Read more</summary>
           <div class="more-body">
@@ -780,40 +807,6 @@
         </details>
       </article>
 
-      <article class="piece piece--wide reveal" data-tags="product haptics">
-        <div class="media media--wide">
-          <video autoplay loop muted playsinline preload="metadata" width="1944" height="1050" poster="Gallery/work/keyboard-poster.jpg" aria-label="MateBook Fold virtual keyboard demo">
-            <source src="Gallery/huawei-matebook-fold-ultimate-design-virtual-keyboard.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="caption">
-          <h3>Virtual Keyboard &amp; Trackpad, MateBook Fold</h3>
-          <span class="tags">Product ㆍ HCI ㆍ Haptics ㆍ Applied ML</span>
-        </div>
-        <p class="blurb">Led research, design, and validation of Huawei’s production virtual keyboard and trackpad for the 18-inch MateBook Fold. User satisfaction moved from −55% NSS in early beta to 49.3% at launch.</p>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>The hard problems were accidental touch, missing tactile feedback, slow typing, reach, and fatigue. The system combines resting-hand and palm rejection, haptic confirmation for key presses and boundaries, and an adaptive Gaussian model that learns each person’s typing pattern.</p>
-            <p>Under the hood: touch-offset models, language models for blind typing, multimodal state machines for pointing, and the first HarmonyOS virtual trackpad experience. Typing efficiency improved by 15%, with 5+ related patents.</p>
-            <p><a class="link" href="https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/" target="_blank" rel="noopener">MateBook Fold Ultimate Design</a></p>
-          </div>
-        </details>
-      </article>
-
-      <article class="piece piece--narrow piece--offset-sm reveal" data-tags="genai">
-        <div class="media swap" tabindex="0">
-          <img src="Gallery/work/sketch-markup.jpg" width="1440" height="1080" alt="Photo of a side table with a hand-drawn circle around the lamp and an arrow showing where to move it" loading="lazy">
-          <img src="Gallery/work/sketch-result.jpg" width="1440" height="1080" alt="Generated result with the lamp moved to the right side of the table" loading="lazy">
-          <span class="swap-note">Hover or tap to see the result</span>
-        </div>
-        <div class="caption">
-          <h3>Sketch-First Fast Preview</h3>
-          <span class="tags">Generative AI ㆍ Sketch ㆍ Preview</span>
-        </div>
-        <p class="blurb">A phone flow where people pick a photo, sketch the edit, move, resize, and rotate objects, then hand that sketch to image generation. The sketch is the control layer; the generated photograph comes after.</p>
-      </article>
-
       <article class="piece piece--narrow reveal" data-tags="haptics product research">
         <div class="media media--portrait">
           <img src="Gallery/work/uist.jpg" width="1800" height="1674" alt="MagicPen demonstration at UIST with haptic drawing on a tablet" loading="lazy">
@@ -839,8 +832,10 @@
       </article>
 
       <article class="piece piece--wide piece--offset-sm reveal" data-tags="genai research">
-        <div class="media media--land">
-          <img src="Gallery/work/emotion.jpg" width="1536" height="1024" alt="Calm portrait with flowing lines suggesting sensed emotion" loading="lazy">
+        <div class="media">
+          <video autoplay loop muted playsinline preload="metadata" width="720" height="950" poster="Gallery/work/emotion-poster.jpg" aria-label="Screen recording of the iPad app: facial landmark motion arrows on a live face while the on-device model names the emotion, such as neutral, happy, or angry">
+            <source src="Gallery/work/emotion-demo.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="caption">
           <h3>Explainable Emotional Modeling</h3>
@@ -873,19 +868,6 @@
             <a class="link" href="https://senscilab.com/brushi/" target="_blank" rel="noopener">Brushi at SensciLab</a></p>
           </div>
         </details>
-      </article>
-
-      <article class="piece piece--wide reveal" data-tags="genai">
-        <div class="stage stage--light">
-          <video class="stage-phone" autoplay loop muted playsinline preload="metadata" width="532" height="1080" poster="Gallery/work/sky-edit-poster.jpg" aria-label="Screen recording of the sky editor: choosing a replacement sky and resizing the cloud layer with a slider">
-            <source src="Gallery/work/sky-edit-demo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="caption">
-          <h3>Scene Editing &amp; Structured Controls</h3>
-          <span class="tags">Generative AI ㆍ Photo Editing</span>
-        </div>
-        <p class="blurb">Local scene controls for changing a sky, adjusting a crowd, recoloring clothing, or rearranging a room, with per-object choices instead of rewriting a prompt for every small change.</p>
       </article>
 
       <article class="piece piece--narrow piece--offset reveal" data-tags="genai research">
